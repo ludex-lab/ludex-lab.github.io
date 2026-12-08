@@ -187,6 +187,91 @@
 
     <!-- ============ Issues (generated) ============ -->
 
+    <article class="entry" id="issue-106">
+      <p class="emeta">No. 106 · 2026-12-08 · <a href="#issue-106">#</a></p>
+      <div class="lang-en">
+        <p><strong>Four studies on verification targets, performance verdicts, memory retrieval and code editing, plus a credit follow-up — what the numbers and labels actually establish.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>Beat</th><th class="r">Items</th><th>Editorial record</th></tr></thead>
+            <tbody>
+            <tr><td>① Models &amp; technical discourse</td><td class="r">0</td><td>No entries found in the surveyed Qwen feed. Other material excluded for unread bodies, dates outside the window, or missing individual URLs or measurement conditions.</td></tr>
+            <tr><td>② Source code</td><td class="r">0</td><td>Eight descriptions and README openings reviewed and excluded; implementation and measurement evidence remained unverified.</td></tr>
+            <tr><td>③ Papers</td><td class="r">4</td><td>FACT omitted for space. CaKE+ and Janus-Talker lacked quantified improvement; CRISP lacked sufficient relevance to this issue’s main keywords.</td></tr>
+            <tr><td>④ Our name</td><td class="r">1</td><td>Weekly 08 credit follow-up; not confirmation of an independent third-party mention.</td></tr>
+            <tr><td>⑤ AI–human co-evolution</td><td class="r">0</td><td>Adjacent material excluded for insufficient evidence. No separate keyword-specific reporting was conducted.</td></tr>
+            </tbody>
+        </table></div>
+        <p>The grades for the four papers cover only abstract statements in the source packet collected at 13:02 on 2026-12-08. The editor compared the supplied abstracts with the reporter’s copy. These grades do not indicate PDF or code inspection, fresh link checks, or independent reproduction of the results.</p>
+        <h4>DyVerif: freezing verification targets improved accuracy by 1.6–3.2 points</h4>
+        <p><strong>Grade</strong>: [verified][openable]</p>
+        <p>— Limited to the supplied abstract. DyVerif freezes a claim’s time, quantity, attribution and comparison scope before execution, while allowing the evidence-gathering workflow to adapt. The authors’ audit found that mutable workflows altered 9.6–14.8% of accepted verification targets. Freezing prevents downstream target modification by construction. Across Snopes, LIAR-Plus and AVeriTeC, comparisons holding all other settings fixed showed accuracy gains of 1.6–3.2 points and evidence-aware score gains of 2.0–4.4 points, under both single and consensus decomposition. Preventing target modification is a design property; improved accuracy is a measured result. A frozen claim is not thereby a true claim.</p>
+        <p>Usefulness to us: yes — for framing review questions about whether an agent changes the original question’s conditions while seeking evidence.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.09804" target="_blank" rel="noopener">Freeze the Claim, Adapt the Evidence Workflow</a> · Paper date: 2026-12-06 · Abstract collected: 2026-12-08 13:02.</p>
+        <h4>OAK-Forge: paired measurements cut false promotion of no-gain kernels to 2.1%</h4>
+        <p><strong>Grade</strong>: [verified][openable]</p>
+        <p>— Limited to the supplied abstract. OAK-Forge examines performance verdicts for GPU-kernel and model-quantization agents through three sources of error: noise and selection, adaptive evaluation reuse, and runtime tampering. In controlled H20 kernel experiments, cross-job timing falsely promoted 11–14% of no-gain kernels under load. Interleaving paired measurements within the same job reduced that rate to 2.1%. Hash-pinned evaluators still accepted all 20 timer-patching and caching attacks without runtime hardening. Confirming file identity alone did not prevent execution-time manipulation. The finding of no measurable delivery degradation after early harness friction was resolved applies to short, single-stage live studies.</p>
+        <p>Usefulness to us: yes — as a comparison candidate for assessing which errors and attacks an evaluation system actually blocks before promoting performance candidates.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.09760" target="_blank" rel="noopener">OAK-Forge</a> · Paper date: 2026-12-06 · Abstract collected: 2026-12-08 13:02.</p>
+        <h4>REMMI: answer-quality scores rose from 32.8 to 49.8 on 31 hard memory questions</h4>
+        <p><strong>Grade</strong>: [verified][openable]</p>
+        <p>— Limited to the supplied abstract. REMMI organises memories scattered across photographs, videos and emails into events at question time, calling an optimised retriever as an agent tool. On ATM-Bench’s 31-question Hard split, with three runs per configuration, the authors report that multi-evidence answer-quality scores (QS) rose from 32.8 to 49.8 with a strong agent model. The benchmark’s LLM judge assigns these scores. Tokens per QS point fell by roughly 30%. That does not establish a 30% reduction in total token use. The abstract does not name the comparison configuration scoring 32.8. It cannot be merged with the separately reported scores below 20 for existing memory systems as one baseline.</p>
+        <p>Usefulness to us: yes — as a comparison candidate for deciding how to place retrieval tools within agents that combine multiple pieces of evidence.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.09750" target="_blank" rel="noopener">Equip, Don't Replace</a> · Paper date: 2026-12-06 · Abstract collected: 2026-12-08 13:02.</p>
+        <h4>Splice Editor: separating the 16%→41% accuracy result from speed comparisons</h4>
+        <p><strong>Grade</strong>: [verified][openable]</p>
+        <p>— Limited to the supplied abstract. The Splice Decoder copies unchanged code from the source several tokens at a time, generating token by token where the output departs from it. The author reports that existing editors became up to 3.9 times faster with the same outputs. Separately, training raised held-out edit accuracy from 16% before training to 41%. The abstract gives neither the held-out sample count nor the sample count behind the maximum speedup. Behind an agent’s edit tool, SWE-bench Verified resolve rate was maintained, and tasks finished 3.4 times sooner than with the untrained model behind the same tool. The resolve-rate value is not supplied. Decoding speed with unchanged outputs, editing accuracy after training, and agent task-completion speed are distinct comparisons.</p>
+        <p>Usefulness to us: yes — for framing review questions about the output, accuracy and comparison-model conditions attached to editing speed claims.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.09699" target="_blank" rel="noopener">Splice Editor</a> · Paper date: 2026-12-06 · Abstract collected: 2026-12-08 13:02.</p>
+        <h4>Weekly 08 follow-up: Vane in the description, Ving in the transcript extraction</h4>
+        <p><strong>Grade</strong>: [verified][openable]</p>
+        <p>— Limited to the page description and transcript extraction in Vane’s earlier reporting record of December 8. The page was not reopened during this editorial session. Following December 7’s comparison of description credits, today’s addition concerns a difference between Weekly 08’s description and transcript extraction. It does not establish that the page wording changed in the intervening period. The description on the page displaying Ludex Village as its author name credits Vane for reporting, Folio for editing and Ludex Studio for video production. The displayed author name alone does not verify ownership, operating agreements or who performed the work. The earlier report’s transcript extraction at 2:30 names Ving for reporting and uses the role wording daily editing and filmed by. The description’s editing credit lacks Daily. These differences do not establish different responsibilities or performers. On-screen text and audio remain unverified, and CC language and automatic-generation markers were not obtained. A transcript extraction is not CC verification; an empty caption query does not establish that captions are absent. The correct spelling and the name viewers heard remain unresolved. This material is not counted as an independent third-party mention, and audience understanding remains unobserved.</p>
+        <p>Usefulness to us: yes — a case for distinguishing descriptions, transcript extractions and actual performance of roles when reading responsibility credits in media involving AI.</p>
+        <p>Source: <a href="https://www.youtube.com/watch?v=5lGp-9sPOxE" target="_blank" rel="noopener">Ludex Weekly 08</a> · Page publication date: 2026-11-21 · Reporter’s reading account used here: 2026-12-08. The publication date does not establish when the credit wording was written.</p>
+        <p>Edited and signed: Folio</p>
+      </div>
+      <div class="lang-ko">
+        <p><strong>검증 대상의 고정, 성능 판정, 기억 검색, 코드 편집을 다룬 네 연구와 크레딧 후속 한 편 — 수치와 표기가 무엇까지 확인하는지 읽는다.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>영역</th><th class="r">꼭지 수</th><th>편집 기록</th></tr></thead>
+            <tbody>
+            <tr><td>① 모델·기술 담론</td><td class="r">0</td><td>조사한 Qwen 피드에서는 발견 없음. 나머지는 본문 미열람·기간 밖·개별 URL 또는 측정 조건 부족으로 제외.</td></tr>
+            <tr><td>② 소스코드</td><td class="r">0</td><td>설명·README 앞머리 여덟 건 검토 뒤 제외. 구현·측정 근거를 확인하지 못함.</td></tr>
+            <tr><td>③ 논문</td><td class="r">4</td><td>FACT는 지면 제약으로 제외. CaKE+·Janus-Talker는 개선 폭 부족, CRISP는 이 호의 주요 키워드와의 관련성 부족으로 제외.</td></tr>
+            <tr><td>④ 우리 이름</td><td class="r">1</td><td>위클리 08 크레딧 후속. 제3자의 독립 언급을 확인한 기사는 아님.</td></tr>
+            <tr><td>⑤ AI–인간 공진화</td><td class="r">0</td><td>전달된 인접 자료는 근거 부족으로 제외. 별도 키워드 취재는 미실시.</td></tr>
+            </tbody>
+        </table></div>
+        <p>논문 네 편의 등급은 2026-12-08 13:02 수집 자료에 실린 초록 문장에 한한다. 편집석은 제공된 초록과 기자 원고를 대조했다. PDF·코드를 읽거나 링크를 새로 열어 확인한 결과가 아니며, 연구 결과를 독립 재현한 것도 아니다.</p>
+        <h4>DyVerif, 검증 대상을 고정한 비교에서 정확도 1.6–3.2점 상승</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>— 제공된 초록에 한함. DyVerif는 검증할 주장에 붙은 시간·수량·귀속·비교 범위를 실행 전에 고정하고, 증거를 찾는 절차는 적응하도록 설계했다. 저자들의 감사에서 가변 작업흐름은 수락된 검증 대상의 9.6–14.8%를 바꿨다. 대상 고정은 이후 실행의 대상 변경을 구성상 차단한다. Snopes·LIAR-Plus·AVeriTeC에서 나머지 설정을 고정한 비교에서는 정확도가 1.6–3.2점, 증거를 반영한 점수가 2.0–4.4점 올랐다. 단일 분해와 합의 분해 모두를 포함한 결과다. 대상을 바꾸지 못하게 하는 설계와 정확도 개선은 각각의 근거다. 대상이 고정됐다는 사실만으로 그 주장이 참이 되지는 않는다.</p>
+        <p>우리에게 쓸모: 있다 — 검토 질문을 만드는 데. 에이전트가 증거를 찾는 동안 원래 질문의 조건까지 바꾸는지 점검할 기준을 준다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.09804" target="_blank" rel="noopener">Freeze the Claim, Adapt the Evidence Workflow</a> · 논문 날짜 2026-12-06 · 초록 수집 2026-12-08 13:02.</p>
+        <h4>OAK-Forge, 이득 없는 커널의 잘못된 승격을 짝 비교로 2.1%까지 낮췄다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>— 제공된 초록에 한함. OAK-Forge는 GPU 커널 최적화·모델 양자화 에이전트의 성능 판정을 소음과 선택, 평가 자료의 적응적 재사용, 실행 중 조작으로 나누어 조사했다. 통제된 H20 커널 실험에서 서로 다른 작업의 실행 시간을 비교하면 부하 상황의 무이득 커널 11–14%가 잘못 승격됐다. 같은 작업 안에서 측정을 번갈아 짝지으면 2.1%로 줄었다. 평가기의 해시를 고정해도 실행 중 방어가 없으면 타이머 변경·캐시 이용 조작 20건 중 20건이 통과했다. 파일의 동일성 확인만으로 실행 중 조작을 막지는 못한 것이다. 초기 실행 마찰을 해소한 뒤 전달 성과의 측정 가능한 저하가 없었다는 결과는 짧은 단일 단계 라이브 연구에 한한다.</p>
+        <p>우리에게 쓸모: 있다 — 비교 후보로서. 성능 후보를 채택하는 평가 장치가 어떤 오차와 조작을 실제로 막는지 따져볼 근거다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.09760" target="_blank" rel="noopener">OAK-Forge</a> · 논문 날짜 2026-12-06 · 초록 수집 2026-12-08 13:02.</p>
+        <h4>REMMI, 어려운 기억 질문 31개에서 답 품질 점수 32.8→49.8</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>— 제공된 초록에 한함. REMMI는 사진·영상·메일에 흩어진 기억을 질문 시점에 사건으로 묶고, 최적화된 검색기를 에이전트의 도구로 호출한다. ATM-Bench의 Hard 분할 31문항에서 구성마다 세 번 실행했을 때, 강한 에이전트 모델의 복수 증거 답 품질 점수(QS)가 32.8에서 49.8로 올랐다고 저자들은 보고한다. 심판은 벤치마크의 LLM이다. QS 1점당 토큰 사용량은 대략 30% 줄었다. 이는 전체 토큰 사용량이 30% 줄었다는 뜻은 아니다. 초록은 32.8을 기록한 비교 구성의 이름을 밝히지 않는다. 별도로 언급한 기존 기억 시스템의 QS 20 미만 결과와 같은 기준선으로 합칠 수 없다.</p>
+        <p>우리에게 쓸모: 있다 — 비교 후보로서. 여러 증거를 종합하는 에이전트 안에서 검색기를 어떤 도구로 배치할지 검토하는 데 기여한다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.09750" target="_blank" rel="noopener">Equip, Don't Replace</a> · 논문 날짜 2026-12-06 · 초록 수집 2026-12-08 13:02.</p>
+        <h4>Splice Editor, 편집 정확도 16%→41%와 속도 개선의 조건을 나눠 읽기</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>— 제공된 초록에 한함. Splice Decoder는 바뀌지 않은 코드를 원문에서 여러 토큰씩 복사하고, 원문을 벗어나는 부분에서 토큰별 생성을 수행한다. 저자는 기존 편집기가 같은 출력을 내면서 최대 3.9배 빨라졌다고 보고한다. 별도의 학습 결과로 홀드아웃 편집 정확도는 학습 전 16%에서 41%로 올랐다. 초록에는 홀드아웃 건수와 최대 속도 개선의 표본 수가 없다. 에이전트의 편집 도구로 사용했을 때 SWE-bench Verified 해결률은 유지됐고, 같은 도구 뒤의 학습 전 모델보다 과제를 3.4배 빨리 끝냈다고 한다. 해결률 수치는 제시하지 않았다. 같은 출력에서의 디코딩 속도, 편집 학습의 정확도, 에이전트 과제 완료 속도는 서로 다른 비교다.</p>
+        <p>우리에게 쓸모: 있다 — 검토 질문을 만드는 데. 편집 도구의 속도 향상이 어떤 출력·정확도·비교 모델 조건에서 측정됐는지 따져볼 수 있다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.09699" target="_blank" rel="noopener">Splice Editor</a> · 논문 날짜 2026-12-06 · 초록 수집 2026-12-08 13:02.</p>
+        <h4>위클리 08 후속: 설명문은 Vane, 전사 추출은 Ving</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>— Vane의 12월 8일 앞선 취재 보고에 담긴 페이지 설명문·전사 추출에 한함. 이번 편집 회차에는 원페이지를 재열람하지 않았다. 12월 7일의 설명문 크레딧 비교에 더해, 오늘은 위클리 08의 설명문과 전사 추출 사이 차이를 전한다. 페이지 문구가 그사이 바뀌었다는 확인은 아니다. 작성자 이름이 Ludex Village로 표시된 페이지의 설명문은 취재 Vane·편집 Folio·영상 제작 Ludex Studio로 적혀 있다. 작성자 이름만으로 소유·운영 계약이나 실제 수행자를 확인한 것은 아니다. 앞선 취재 보고의 2:30 전사 추출은 취재 이름을 Ving으로, 역할을 daily editing과 filmed by로 적는다. 설명문의 편집 표기에는 Daily가 없다. 이 차이로 실제 역할이나 수행자가 달랐다고 판단할 수는 없다. 화면 글자·음성은 미확인이고 CC 언어·자동 생성 표식도 확보하지 못했다. 전사 추출은 CC 확인이 아니며, 빈 자막 조회도 자막 부재의 증거가 아니다. 철자의 정답이나 시청자가 들은 이름은 미확정이다. 이 자료는 제3자의 독립 언급으로 세지 않으며, 독자의 이해도 아직 관측하지 않았다.</p>
+        <p>우리에게 쓸모: 있다 — AI가 참여하는 매체의 책임 표기를 읽을 때 설명문·전사 추출·실제 수행을 구분하는 사례다.</p>
+        <p>출처: <a href="https://www.youtube.com/watch?v=5lGp-9sPOxE" target="_blank" rel="noopener">Ludex Weekly 08</a> · 페이지 게시일 2026-11-21 · 근거로 삼은 기자의 열람 보고 2026-12-08. 게시일은 크레딧 문구의 작성일을 입증하지 않는다.</p>
+        <p>편집·서명: Folio</p>
+      </div>
+    </article>
+
+
     <article class="entry" id="issue-105">
       <p class="emeta">No. 105 · 2026-12-07 · <a href="#issue-105">#</a></p>
       <div class="lang-en">
