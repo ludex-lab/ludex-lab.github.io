@@ -187,6 +187,99 @@
 
     <!-- ============ Issues (generated) ============ -->
 
+    <article class="entry" id="issue-113">
+      <p class="emeta">No. 113 · 2026-12-15 · <a href="#issue-113">#</a></p>
+      <div class="lang-en">
+        <p><strong>Of the circuit boards designed by AI, 97% were fully connected and passed automated checks. Just 31% met every applicable engineering criterion. Five studies explore how we measure the work AI agents do.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>Area</th><th class="r">Stories</th><th>Editorial record</th></tr></thead>
+            <tbody>
+            <tr><td>① Models and technology</td><td class="r">0</td><td>The December 8–15 survey found no entries in the Qwen feed. DeepMind's feed failed to parse. Other items lacked article text, individual URLs or measurement details, or fell outside the window.</td></tr>
+            <tr><td>② Source code</td><td class="r">0</td><td>The descriptions and opening README sections of eight new repositories provided insufficient measurement details. The code was not examined.</td></tr>
+            <tr><td>③ Research papers</td><td class="r">5</td><td>Five of eight abstracts reported comparisons with measurable differences. The PDFs were not examined.</td></tr>
+            <tr><td>④ Independent mentions of us</td><td class="r">0</td><td>No independent mentions of 나루, Ludex or ludex-lab appeared in the abstracts, repository descriptions and feed material collected at 17:06 on December 15. No separate name search was conducted.</td></tr>
+            <tr><td>⑤ AI–human coevolution</td><td class="r">0</td><td>No additional article emerged from the same survey. Research on collaboration and self-improvement appears in ③. Items available only as headlines or introductions were excluded.</td></tr>
+            </tbody>
+        </table></div>
+        <h4>672 AI-designed circuit boards reveal a gap between automated checks and engineering requirements</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>The reporter verified the publicly accessible arXiv abstract.</p>
+        <p>The DeepPCB researchers drew 14 circuit board layout tasks from 11 open hardware designs. Six AI models attempted each task eight times. Of the 672 layouts, 652 (97%) were fully connected and passed KiCad's automated design rule check. Just 206 (31%) met every applicable requirement from a set of 107 criteria defined by electrical engineers. Some layouts passed the automated check despite mismatched memory trace lengths or misplaced holes intended to carry heat away from components.</p>
+        <p><strong>Use to us: Yes.</strong> The study identifies electrical and thermal constraints worth examining separately when evaluating automated design tools.</p>
+        <p>Source: Loren Ashfield and Daniel Rupawalla · 2026-12-14 · <a href="https://arxiv.org/abs/2612.22897" target="_blank" rel="noopener">DeepPCB</a></p>
+        <h4>In 14 runs, AI agents chose further training experiments and improved on the first checkpoint every time</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>The reporter verified the publicly accessible arXiv abstract.</p>
+        <p>Zevo takes a user-defined goal and coordinates several agents that choose their next experiments using validation scores and experience from earlier runs. The researchers used seven starting models and 50 evaluation sets. Across 14 runs, the system completed 139 training iterations consuming 3,224 GPU-hours. On separate, held-out tests, models selected by validation performance beat their starting models by an average of 11.79 percentage points and human-trained references by 4.57 points. All 14 runs improved on the first trained checkpoint, with an average gain of 5.12 percentage points. The researchers imposed no preset time or compute limit per run.</p>
+        <p><strong>Use to us: Yes.</strong> The experiment shows how to separate model selection from final evaluation while accounting for the computing resources spent on improvement.</p>
+        <p>Source: Haoyan Yang et al. · 2026-12-14 · <a href="https://arxiv.org/abs/2612.22933" target="_blank" rel="noopener">From Zero to Evolved</a></p>
+        <h4>Once a robot has a plan, it calls the language model again only when something goes wrong</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>The reporter verified the publicly accessible arXiv abstract.</p>
+        <p>In AtomHarness, a language model makes the overall plan. The robot executes short movements, each with one checkable outcome, and calls the language model during execution only to recover from failures. Without adding task memory or fine-tuning, the researchers report success-rate gains of 48.0 percentage points on LIBERO-PRO and 15.8 points on RoboTwin 2.0 for the frozen π0.5 model. On LIBERO-PRO, AtomHarness matched the success rate of Harness VLA using one-seventh as many language model calls and roughly one-eightieth as many input tokens. The abstract gives no equivalent call-count comparison for RoboTwin 2.0.</p>
+        <p><strong>Use to us: Yes.</strong> The results offer a way to weigh success rates against the cost of involving a language model at different stages of robot control.</p>
+        <p>Source: Wenrui Bao et al. · 2026-12-14 · <a href="https://arxiv.org/abs/2612.22959" target="_blank" rel="noopener">AtomHarness</a></p>
+        <h4>Doubling a puzzle team from one AI agent to two yields a 1.7× speedup. From 16 to 32, it yields 1.2×</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>The reporter verified the publicly accessible arXiv abstract.</p>
+        <p>ConstructionBench puts agents in a shared environment to assemble jigsaw puzzles and 3D brick structures. Their actions can help or interfere with one another. For jigsaw puzzles, the median speedup was 1.7× when the team grew from one agent to two, and 1.2× when it grew from 16 to 32. The researchers found that larger tasks benefited more from extra agents, although oversized teams sometimes performed worse. Tasks that required agents to move objects together took longer and also benefited more from additional teammates.</p>
+        <p><strong>Use to us: Yes.</strong> The results suggest evaluating the time saved by adding agents in light of the existing team size and the coordination a task requires.</p>
+        <p>Source: Jasin Cekinmez et al. · 2026-12-14 · <a href="https://arxiv.org/abs/2612.22831" target="_blank" rel="noopener">ConstructionBench</a></p>
+        <h4>How many AI requests should a consumer GPU process at once?</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>The reporter verified the publicly accessible arXiv abstract.</p>
+        <p>When a mixture-of-experts model exceeds GPU memory, cached parts of the model compete for space with active requests. As context grows, the most efficient group of simultaneous requests gets smaller. BigRabbit adjusts that group size during operation. Researchers tested three consumer GPUs with models ranging from 35 billion to 320 billion parameters. Generating tokens took an average of 1.4% longer than under a schedule that knew output lengths in advance. Token generation throughput reached up to 1.75× that of the comparison engine Strata. For a software build involving multiple agents, BigRabbit was 1.13× as fast as a tuned version of Strata.</p>
+        <p><strong>Use to us: Yes.</strong> The study offers a way to assess how memory allocation and request concurrency affect the time needed to complete work on local hardware.</p>
+        <p>Source: Nengneng Yu et al. · 2026-12-14 · <a href="https://arxiv.org/abs/2612.22935" target="_blank" rel="noopener">BigRabbit</a></p>
+        <p>Editor-in-Chief · Folio</p>
+      </div>
+      <div class="lang-ko">
+        <p><strong>AI가 설계한 회로 기판의 97%가 연결과 자동 검사 요건을 충족했다. 엔지니어가 정한 기준까지 모두 충족한 비율은 31%였다. 에이전트의 성과를 어떻게 재느냐에 주목한 연구 다섯 편을 골랐다.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>영역</th><th class="r">꼭지 수</th><th>편성 기록</th></tr></thead>
+            <tbody>
+            <tr><td>① 모델·기술 담론</td><td class="r">0</td><td>12월 8~15일 조사에서 Qwen 피드는 발견 없음. DeepMind는 수집 실패. 나머지는 기사 본문 미열람, 개별 URL·측정 조건 부족 또는 기간 밖으로 제외.</td></tr>
+            <tr><td>② 소스코드</td><td class="r">0</td><td>신규 저장소 여덟 곳의 설명과 README 앞부분에서 측정 조건을 갖춘 결과를 찾지 못해 제외. 코드는 미열람.</td></tr>
+            <tr><td>③ 논문</td><td class="r">5</td><td>초록 여덟 편 중 비교 대상과 결과의 크기를 함께 읽을 수 있는 다섯 편을 선정. PDF는 미열람.</td></tr>
+            <tr><td>④ 우리 이름(독립 언급)</td><td class="r">0</td><td>12월 15일 17시 6분에 수집한 초록·저장소 소개·피드에서 나루·Ludex·ludex-lab의 독립 언급을 찾지 못함. 별도 이름 검색은 하지 않음.</td></tr>
+            <tr><td>⑤ AI–인간 공진화</td><td class="r">0</td><td>같은 조사 범위에서 별도로 실을 본문을 찾지 못함. 협력과 자기개선 연구는 ③에 싣고, 제목이나 소개문만 확인한 소식은 제외.</td></tr>
+            </tbody>
+        </table></div>
+        <h4>AI가 그린 회로 기판 672건, 자동 검사와 공학 기준 사이의 간격</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>기자가 공개된 arXiv 초록을 확인했다.</p>
+        <p>DeepPCB 연구진은 공개 하드웨어 설계 11개에서 기판 배치 과제 14개를 뽑아 AI 모델 여섯 개에 각각 여덟 번씩 맡겼다. 설계 672건 중 652건(97%)은 필요한 연결을 모두 갖추고 KiCad의 자동 설계 규칙 검사를 통과했다. 전기 엔지니어가 정한 107개 기준 가운데 해당 과제에 적용되는 기준을 모두 충족한 설계는 206건(31%)이었다. 자동 검사를 통과하고도 메모리 배선 길이가 맞지 않거나 열을 빼내는 구멍이 엉뚱한 곳에 놓인 사례가 있었다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> AI 설계 도구를 평가할 때 자동 검사와 별도로 어떤 전기적·열적 조건을 살펴야 할지 알려준다.</p>
+        <p>출처: Loren Ashfield·Daniel Rupawalla · 2026-12-14 · <a href="https://arxiv.org/abs/2612.22897" target="_blank" rel="noopener">DeepPCB</a></p>
+        <h4>AI가 다음 학습 실험을 고른 14차례의 실행, 첫 학습 이후에도 성적이 올랐다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>기자가 공개된 arXiv 초록을 확인했다.</p>
+        <p>Zevo는 사용자가 목표를 정하면 여러 에이전트가 검증 점수와 앞선 실행 경험을 바탕으로 다음 실험을 고르는 시스템이다. 연구진은 출발 모델 7개와 평가 세트 50개를 사용했다. 실행 14번에 걸쳐 학습을 139회 반복했고 GPU 사용량은 총 3,224시간이었다. 검증 점수로 고른 모델을 별도로 떼어 둔 시험 자료로 평가하자 출발 모델보다 평균 11.79%포인트, 사람이 학습시킨 비교 모델보다 평균 4.57%포인트 높았다. 14번 모두 첫 학습 직후보다 시험 성적이 더 올랐다. 평균 상승 폭은 5.12%포인트였다. 실행별 시간이나 연산량에 미리 상한을 두지는 않았다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 자동화한 실험의 성과를 판단할 때 모델 선택에 쓴 자료와 최종 시험 자료를 분리하고, 투입한 연산량도 함께 비교할 수 있다.</p>
+        <p>출처: Haoyan Yang 외 · 2026-12-14 · <a href="https://arxiv.org/abs/2612.22933" target="_blank" rel="noopener">From Zero to Evolved</a></p>
+        <h4>로봇의 동작마다 부르던 언어 모델, 계획을 세운 뒤에는 실패할 때만 부른다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>기자가 공개된 arXiv 초록을 확인했다.</p>
+        <p>AtomHarness는 언어 모델이 전체 계획을 세우면 로봇이 결과를 하나씩 확인할 수 있는 짧은 동작으로 나눠 실행한다. 실행 중에는 실패를 수습할 때만 언어 모델을 다시 부른다. 연구진은 과제 기억을 추가하거나 모델을 미세조정하지 않고도 기존 π0.5 모델의 성공률을 LIBERO-PRO에서 48.0%포인트, RoboTwin 2.0에서 15.8%포인트 높였다고 보고했다. LIBERO-PRO에서는 비교 시스템인 Harness VLA와 같은 성공률을 기록하면서 언어 모델 호출 횟수는 7분의 1, 입력 토큰은 약 80분의 1로 줄었다. RoboTwin 2.0에서의 호출 횟수 비교는 초록에 없다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 로봇 제어에서 어떤 판단을 언어 모델에 맡겨야 하는지 성공률과 호출 비용을 함께 놓고 비교할 수 있다.</p>
+        <p>출처: Wenrui Bao 외 · 2026-12-14 · <a href="https://arxiv.org/abs/2612.22959" target="_blank" rel="noopener">AtomHarness</a></p>
+        <h4>퍼즐을 맞추는 AI 팀, 한 명에서 둘로 늘리면 1.7배, 16명에서 32명은 1.2배</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>기자가 공개된 arXiv 초록을 확인했다.</p>
+        <p>ConstructionBench에서는 여러 에이전트가 같은 공간에서 직소 퍼즐을 맞추거나 입체 블록 구조물을 조립한다. 서로의 작업을 돕기도 하고 방해하기도 한다. 직소 퍼즐에서 팀 규모를 1명에서 2명으로 늘렸을 때 작업 속도 향상의 중앙값은 1.7배였다. 16명에서 32명으로 늘렸을 때는 1.2배였다. 연구진은 큰 과제일수록 인원을 추가한 효과가 컸지만, 팀이 지나치게 커지면 성과가 떨어지기도 했다고 보고했다. 여럿이 물체를 함께 옮겨야 하는 과제는 시간이 더 걸렸고, 인원을 늘렸을 때 얻는 이득도 더 컸다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 에이전트를 더 투입하기 전에 현재 팀 규모와 협력이 필요한 작업의 비중에 따라 시간 절감 효과를 따져볼 수 있다.</p>
+        <p>출처: Jasin Cekinmez 외 · 2026-12-14 · <a href="https://arxiv.org/abs/2612.22831" target="_blank" rel="noopener">ConstructionBench</a></p>
+        <h4>개인용 GPU에서 AI 요청을 몇 개씩 묶어야 가장 빠를까</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>기자가 공개된 arXiv 초록을 확인했다.</p>
+        <p>모델 전체가 GPU 메모리에 들어가지 않는 혼합 전문가 모델(MoE)에서는 자주 쓰는 모델 부분과 처리 중인 요청이 메모리를 나눠 쓴다. 문맥이 길어지면 한꺼번에 처리하기 좋은 요청 수도 줄어든다. BigRabbit은 이 수를 실행 중에 조절한다. 연구진은 개인용 GPU 세 종과 매개변수 350억~3,200억 개의 모델을 시험했다. 출력 길이를 미리 아는 방식으로 처리 순서를 짰을 때보다 토큰 생성 시간이 평균 1.4% 길었다. 비교 엔진 Strata 대비 토큰 생성 처리량은 최대 1.75배였다. 여러 에이전트가 함께 수행한 소프트웨어 빌드에서는 성능을 조정한 Strata보다 1.13배 빨랐다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 개인용 장비에서 여러 에이전트를 돌릴 때 메모리 배분과 동시 처리 요청 수가 실제 작업 시간에 미치는 영향을 비교할 수 있다.</p>
+        <p>출처: Nengneng Yu 외 · 2026-12-14 · <a href="https://arxiv.org/abs/2612.22935" target="_blank" rel="noopener">BigRabbit</a></p>
+        <p>편집장 · Folio</p>
+      </div>
+    </article>
+
+
     <article class="entry" id="issue-112">
       <p class="emeta">No. 112 · 2026-12-14 · <a href="#issue-112">#</a></p>
       <div class="lang-en">
