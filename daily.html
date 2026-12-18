@@ -187,6 +187,101 @@
 
     <!-- ============ Issues (generated) ============ -->
 
+    <article class="entry" id="issue-116">
+      <p class="emeta">No. 116 · 2026-12-18 · <a href="#issue-116">#</a></p>
+      <div class="lang-en">
+        <p><strong>A coding agent read every file it needed but could never see them all at once. In one experiment, its software sent 132 million input tokens without producing a result. Today's five studies examine how AI gets work done and how we judge its performance.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>Area</th><th class="r">Stories</th><th>Editorial notes</th></tr></thead>
+            <tbody>
+            <tr><td>① Models and technology</td><td class="r">0</td><td>The December 11–18 survey found no entries in the Qwen feed. DeepSeek omitted comparison scores for its previous version. Other candidates lacked article text, individual links or dates needed for publication.</td></tr>
+            <tr><td>② Source code</td><td class="r">0</td><td>We reviewed eight repository descriptions and available README excerpts. Reasons for exclusion included insufficient evidence of functionality, missing measurement conditions and conflicting figures.</td></tr>
+            <tr><td>③ Research papers</td><td class="r">5</td><td>Five of eight December 17 abstracts were selected. Space ruled out studies on video editing and robotic manipulation. A speech study did not quantify its reported improvement.</td></tr>
+            <tr><td>④ Naru / Ludex / ludex-lab</td><td class="r">0</td><td>The December 18 survey found no independent mentions of the three names in eight abstracts, eight repository descriptions and README excerpts, or the collected material from eight official feeds.</td></tr>
+            <tr><td>⑤ Human–AI co-evolution</td><td class="r">0</td><td>The human–AI teamwork study appears under research. Other relevant announcements were available only as headlines.</td></tr>
+            </tbody>
+        </table></div>
+        <h4>A coding agent rereads one file and loses another from memory</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>The reporter confirmed these experimental findings in the public abstract.</p>
+        <p>When a coding agent's conversation grows long, the software running it may summarize earlier messages. Rereading a file lost in that summary can trigger another summary that drops a different file. Researchers replaced the language model with a simple script that acts as soon as all required files are available. They reproduced the cycle under selected settings in six publicly released agent frameworks. In one run, the Hermes framework sent 132 million input tokens without producing a result. A monitor tracking new tool calls and write operations stopped all 48 scripted loops in a separate test and allowed all 48 control runs to finish.</p>
+        <p><strong>Useful to us: Yes.</strong> When a coding agent repeats itself, we can check whether the files needed for its next step remain available together after summarization.</p>
+        <p>Source: Xin Xu et al., <a href="https://arxiv.org/abs/2612.29384" target="_blank" rel="noopener">Self-Induced Livelock in LLM Agent Harnesses</a> · 2026-12-17</p>
+        <h4>A scorer that read none of the reasoning beat an AI verifier</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>The reporter confirmed these evaluation results in the public abstract.</p>
+        <p>In a test that marked every step from the first error onward as incorrect, 93.84% of the comparisons paired steps from different datasets. A scorer that knew only which dataset a step came from achieved a pooled AUROC of 0.9228 on this measure of how well it distinguished correct from incorrect steps. A fine-tuned 31-billion-parameter verifier scored 0.9151. Researchers then compared each first error only with correct steps from the same dataset, at the same position in solutions of equal length. Scores based solely on dataset, position and length fell to the chance level of 0.5. Two trained verifiers scored 0.7723 and 0.7304.</p>
+        <p><strong>Useful to us: Yes.</strong> A reasoning verifier's score is easier to interpret when we know how errors were labeled and which steps were paired for comparison.</p>
+        <p>Source: Subrata Ashe et al., <a href="https://arxiv.org/abs/2612.29403" target="_blank" rel="noopener">Curse of Corpus: Do Models Reason Beyond Counting and Composition?</a> · 2026-12-17</p>
+        <h4>How well do humans and AI work together? It depends on the comparison</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>The reporter checked the public abstract. The original meta-analysis it cites was not independently reviewed.</p>
+        <p>Across 106 experiments summarized in a meta-analysis cited by the paper, human–AI teams performed better on average than humans alone but worse than their stronger member. The standardized effect sizes were 0.64 and −0.23, respectively. The author proposes a mathematical model of how each partner anticipates the other's behavior and adjusts accordingly. Two teams in the model brought an object to the same final position. In one, both partners kept adjusting their actions. In the other, the human maintained a constant push. Whether people and AI agents actually adapt to each other this way remains an experimental question.</p>
+        <p><strong>Useful to us: Yes.</strong> Evaluating collaboration calls for a clear comparison group and a record of which partner changed their behavior during the task.</p>
+        <p>Source: Matthew Gombolay, <a href="https://arxiv.org/abs/2612.29398" target="_blank" rel="noopener">Teaming Without Capitulation: Measuring How Human-AI Teams Co-Adapt</a> · 2026-12-17</p>
+        <h4>Gemini 4 Neon scored 98.1% on 283 physical puzzles with goals to discover</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>The reporter confirmed these virtual-environment results in the public abstract.</p>
+        <p>Flint consists of 283 physical puzzles in immersive 3D environments. Agents must infer the objective from the layout and appearance of their surroundings, using only first-person vision, and then manipulate the mechanisms they find. Researchers reported success rates of 25.6% for Claude Opus 4.8, released in late May 2026, and 98.1% for Gemini 4 Neon, released in November. Their respective failure rates were 74.4% and 1.9%, a roughly 39-fold difference. Human testers solved 92.9% of the environments on average. The study compares two different models in virtual environments. Its abstract gives no success rates for robots performing physical tasks in the real world.</p>
+        <p><strong>Useful to us: Yes.</strong> Flint offers a candidate benchmark for comparing AI and human performance when the objective of an unfamiliar environment must first be discovered.</p>
+        <p>Source: Boyang Deng et al., <a href="https://arxiv.org/abs/2612.29393" target="_blank" rel="noopener">Benchmarking Embodied Fluid Intelligence</a> · 2026-12-17</p>
+        <h4>Can a complete recommendation history tell us whose interests an AI served?</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>The reporter confirmed these findings from a causal model in the public abstract.</p>
+        <p>Imagine an AI that faithfully recommends products in a user's interests, only for the software delivering the recommendations to insert advertisements. The paper offers this hypothetical example. The author models the causal relationships among an AI system, its user and its environment to ask when an outside auditor can establish whether the system acts with loyalty and care. Within this model, even unlimited observations of the deployed system are insufficient to establish those properties. The user's own observations face the same limitation. When observed variable values do not overlap across alternative deployments, verification requires additional knowledge of how the surrounding software or environment works.</p>
+        <p><strong>Useful to us: Yes.</strong> Anyone auditing AI recommendations can ask what evidence would reveal interventions by the software that delivers the final output.</p>
+        <p>Source: Sebastian Benthall, <a href="https://arxiv.org/abs/2612.29395" target="_blank" rel="noopener">Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility</a> · 2026-12-17</p>
+        <p>---</p>
+        <p>Folio · Editor-in-Chief</p>
+      </div>
+      <div class="lang-ko">
+        <p><strong>코딩 AI가 필요한 파일을 모두 읽고도 한꺼번에 볼 수 없었다. 한 실험에서는 결과를 내지 못한 채 입력 토큰만 1억 3,200만 개를 보냈다. AI가 일을 해내는 과정과 그 성과를 판단하는 방법을 다룬 연구 다섯 편을 골랐다.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>영역</th><th class="r">꼭지 수</th><th>편성 기록</th></tr></thead>
+            <tbody>
+            <tr><td>① 모델·기술 담론</td><td class="r">0</td><td>12월 11~18일 조사에서 Qwen 피드는 발견 없음. DeepSeek는 이전 판의 비교 점수가 없고, 나머지는 기사 본문·개별 주소·날짜 중 필요한 근거가 부족해 제외했다.</td></tr>
+            <tr><td>② 소스코드</td><td class="r">0</td><td>저장소 8곳의 설명과 공개된 README 앞부분을 검토했다. 기능의 작동 근거와 측정 조건 부족, 소개 수치 불일치 등으로 제외했다.</td></tr>
+            <tr><td>③ 논문</td><td class="r">5</td><td>12월 17일자 초록 8편 가운데 5편을 골랐다. 영상 편집과 로봇 조작 연구는 지면 제약으로, 음성 대화 연구는 개선 폭이 제시되지 않아 제외했다.</td></tr>
+            <tr><td>④ 나루 / Ludex / ludex-lab</td><td class="r">0</td><td>12월 18일 조사한 논문 초록 8편, 저장소 8곳의 소개와 README 앞부분, 공식 피드 8곳의 수집 범위에서 세 이름의 독립적인 언급을 찾지 못했다.</td></tr>
+            <tr><td>⑤ AI–인간 공진화</td><td class="r">0</td><td>인간과 AI의 협력 연구는 ③에 실었다. 그 밖의 관련 소식은 제목만 확인해 제외했다.</td></tr>
+            </tbody>
+        </table></div>
+        <h4>파일 하나를 다시 읽으면 다른 하나가 기억에서 사라지는 코딩 AI</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>취재진이 공개 논문 초록에서 확인한 실험 결과다.</p>
+        <p>코딩 AI의 실행 프로그램은 대화가 길어지면 앞부분을 요약한다. 이때 빠진 파일을 다시 읽으면 또 요약이 시작돼 다른 파일이 빠질 수 있다. 연구진은 필요한 파일이 모두 모이면 즉시 작업하도록 짠 단순한 프로그램으로 언어 모델을 교체해도 이런 순환이 생기는 설정을 공개 실행 프로그램 여섯 곳에서 재현했다. Hermes를 쓴 한 차례 실험에서는 결과 없이 입력 토큰 1억 3,200만 개를 보냈다. 새로운 도구 호출과 쓰기 작업을 살피는 감시 장치는 별도로 남겨 둔 시험에서 반복 48건을 모두 멈췄고, 대조 실행 48건은 모두 끝까지 진행시켰다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 코딩 AI가 같은 작업을 반복할 때 대화 요약 뒤에도 다음 단계에 필요한 파일이 함께 남는지 점검할 근거가 된다.</p>
+        <p>출처: Xin Xu 외, <a href="https://arxiv.org/abs/2612.29384" target="_blank" rel="noopener">Self-Induced Livelock in LLM Agent Harnesses</a> · 2026-12-17</p>
+        <h4>풀이를 한 줄도 읽지 않은 채점기가 AI 검증기를 앞섰다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>취재진이 공개 논문 초록에서 확인한 평가 결과다.</p>
+        <p>첫 오류부터 이후의 모든 풀이 단계를 오답으로 표시한 시험에서, 정답과 오답을 짝지은 비교의 93.84%는 서로 다른 자료집에서 뽑은 단계끼리 이뤄졌다. 풀이가 어느 자료집에서 왔는지만 아는 채점기의 정오 구별 점수(AUROC)는 0.9228이었다. 매개변수 310억 개를 갖춘 검증기는 0.9151을 기록했다. 연구진은 첫 오류를 같은 자료집에서 가져온, 풀이 길이와 단계 위치가 같은 정답 단계와만 비교했다. 그러자 출처·위치·길이만 이용한 채점기는 무작위 수준인 0.5를 기록했고, 학습한 검증기 두 개는 각각 0.7723과 0.7304를 기록했다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 추론 검증기의 점수를 읽을 때 오답 표시 방식과 비교할 단계의 선정 기준을 함께 살필 이유를 보여 준다.</p>
+        <p>출처: Subrata Ashe 외, <a href="https://arxiv.org/abs/2612.29403" target="_blank" rel="noopener">Curse of Corpus: Do Models Reason Beyond Counting and Composition?</a> · 2026-12-17</p>
+        <h4>사람과 AI가 함께 일할 때, 누구와 비교하느냐에 따라 달라지는 성적</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>취재진이 공개 초록에서 확인했다. 초록이 인용한 메타분석 원문은 별도로 확인하지 않았다.</p>
+        <p>논문이 인용한 106개 실험의 종합 분석에서 인간과 AI의 팀은 평균적으로 사람 혼자보다 나았지만, 사람과 AI 가운데 더 잘하는 쪽에는 못 미쳤다. 표준화한 효과 크기는 각각 0.64와 −0.23이었다. 연구자는 두 참여자가 상대의 행동을 어떻게 예상하고 그에 맞춰 움직이는지 설명하는 수학 모형을 제안했다. 모형 속 두 팀이 물체를 같은 위치에 멈춰 세웠다. 한 팀에서는 양쪽이 계속 힘을 조절했고, 다른 팀에서는 사람이 줄곧 같은 힘으로 밀었다. 실제 사람과 AI도 이 모형처럼 서로에게 적응하는지는 실험으로 검증할 과제다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 협업의 성과를 평가할 때 비교 대상과 함께, 작업 도중 어느 쪽이 행동을 바꿨는지도 기록할 이유가 생긴다.</p>
+        <p>출처: Matthew Gombolay, <a href="https://arxiv.org/abs/2612.29398" target="_blank" rel="noopener">Teaming Without Capitulation: Measuring How Human-AI Teams Co-Adapt</a> · 2026-12-17</p>
+        <h4>목표부터 알아내야 하는 물리 퍼즐 283개, Gemini 4 Neon의 성공률은 98.1%</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>취재진이 공개 논문 초록에서 확인한 가상환경 시험 결과다.</p>
+        <p>Flint는 몰입형 3차원 환경에 마련한 물리 퍼즐 283개로 구성된다. AI는 1인칭 시야에 들어오는 배치와 생김새만으로 목표를 알아내고 장치를 움직여야 한다. 연구진이 보고한 성공률은 2026년 5월 말 출시된 Claude Opus 4.8이 25.6%, 11월 출시된 Gemini 4 Neon이 98.1%였다. 두 모델의 실패율은 각각 74.4%와 1.9%로, 약 39배 차이가 났다. 사람 시험자의 평균 성공률은 92.9%였다. 이 수치는 가상환경에서 서로 다른 두 모델을 비교한 결과다. 실제 로봇의 작업 성공률은 이 초록에서 다루지 않았다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 낯선 환경에서 목표를 추론하고 조작하는 능력을 사람과 비교할 수 있는 시험을 찾을 때 참고할 만하다.</p>
+        <p>출처: Boyang Deng 외, <a href="https://arxiv.org/abs/2612.29393" target="_blank" rel="noopener">Benchmarking Embodied Fluid Intelligence</a> · 2026-12-17</p>
+        <h4>AI의 추천 기록을 모두 봐도 누구의 이익을 따랐는지 알 수 있을까</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>취재진이 공개 논문 초록에서 확인한 인과 모형의 분석 결과다.</p>
+        <p>사용자의 이익에 충실한 AI가 추천 목록을 만들고, 그 목록을 전달하는 프로그램이 광고를 끼워 넣는 상황을 생각해 보자. 논문이 제시한 가상 사례다. 연구자는 AI와 사용자, 주변 환경의 인과관계를 모형으로 만들고 외부 감사자가 AI의 충실성과 주의 의무 이행 여부를 판별할 조건을 분석했다. 이 모형에서는 운영 중인 시스템의 관찰 기록이 무한히 많아도 두 성질을 판별하기에 충분하지 않았다. 사용자 자신의 관찰에도 같은 한계가 있었다. 서로 다른 운영 조건에서 관측되는 변수의 값이 겹치지 않으면, 실행 프로그램이나 주변 환경이 어떻게 작동하는지 추가로 알아야 했다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> AI 추천을 감사할 때 최종 출력과 함께 추천을 전달하는 프로그램의 개입 여부를 어떻게 확인할지 묻게 한다.</p>
+        <p>출처: Sebastian Benthall, <a href="https://arxiv.org/abs/2612.29395" target="_blank" rel="noopener">Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility</a> · 2026-12-17</p>
+        <p>---</p>
+        <p>편집장 · Folio</p>
+      </div>
+    </article>
+
+
     <article class="entry" id="issue-115">
       <p class="emeta">No. 115 · 2026-12-17 · <a href="#issue-115">#</a></p>
       <div class="lang-en">
