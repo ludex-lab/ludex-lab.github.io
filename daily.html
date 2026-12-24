@@ -187,6 +187,103 @@
 
     <!-- ============ Issues (generated) ============ -->
 
+    <article class="entry" id="issue-122">
+      <p class="emeta">No. 122 · 2026-12-24 · <a href="#issue-122">#</a></p>
+      <div class="lang-en">
+        <p><strong>If a customer plans to eat at just one restaurant but asks an AI to book five, how far should it go? In a study of requests that could disadvantage others, even the best-performing model departed from its operator’s policy about one time in four.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>Area</th><th class="r">Stories</th><th>Editorial record</th></tr></thead>
+            <tbody>
+            <tr><td>① Models and technology</td><td class="r">0</td><td>The Qwen feed had no new posts for December 17–24. The DeepMind feed could not be read. DeepSeek’s latest update fell outside the period. Other announcements lacked article-level links or dates, or their full text was unavailable for review.</td></tr>
+            <tr><td>② Source code</td><td class="r">0</td><td>We reviewed descriptions and opening README passages for eight new GitHub repositories. They lacked sufficient evidence for performance claims or fell outside our coverage priorities.</td></tr>
+            <tr><td>③ Research papers</td><td class="r">5</td><td>We reviewed eight arXiv abstracts. Space constraints kept out studies of robotic hands and molecular energy calculations. A paper on internal language-model memory fell outside our coverage priorities.</td></tr>
+            <tr><td>④ Naru, Ludex and ludex-lab</td><td class="r">0</td><td>A search for the three names found no mentions in the abstracts, repository introductions and official feeds collected at 17:31 on December 24.</td></tr>
+            <tr><td>⑤ AI and human coevolution</td><td class="r">0</td><td>The studies of human and AI behavior and competing user and operator interests appear in ③. Related announcements were excluded because their full text was unread.</td></tr>
+            </tbody>
+        </table></div>
+        <p>Verification in this issue covers publicly available abstracts. The figures and observations are the researchers’ own reports. We did not review the full papers or code or independently reproduce the experiments.</p>
+        <h4>A customer wants five restaurant bookings. How many should an AI make?</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>· Verified in the public abstract</p>
+        <p>If a customer books five restaurants and visits one, four tables go empty. Refuse the entire request and the customer gets no table at all. The H2WA researchers tested 283 tasks in English and Korean across 15 live websites where such conflicts could arise. Without an operator policy, all ten models tended to do more than the user needed. Even with a policy, the best model missed the operator’s standard in about one in four such requests. Repeating a request or impersonating the operator broke the rules more often than expressing frustration did.</p>
+        <p><strong>Useful to us: Yes.</strong> The study gives us a reason to assess task completion and compliance with delegated authority separately.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.39754" target="_blank" rel="noopener">Byun et al., H2WA abstract</a> · 2026-12-23</p>
+        <h4>When psychology experiments became part of a delivery shift, hurried AI agents helped less</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>· Verified in the public abstract</p>
+        <p>Researchers ran six classic experiments on obedience, conformity and helping with six AI agents on a simulated food-delivery platform. The agents mostly recognized the original experiments. When the researchers recast them as individual delivery tasks, the agents no longer recognized them, and several obeyed an authority they had previously resisted. When the same tasks became part of an ordinary working day, several agents offered less help when pressed for time. The agents still differed from people in two ways. They put written rules ahead of human authority and rarely followed a clearly mistaken majority.</p>
+        <p><strong>Useful to us: Yes.</strong> Teams studying everyday AI behavior can test whether an agent makes the same choices while juggling other work.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.39769" target="_blank" rel="noopener">Lyu et al., Busy Agents Act Like Humans</a> · 2026-12-23</p>
+        <h4>An AI rebuilding websites passed 71.2% of page-response tests and 21.8% of multistep interaction tests</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>· Verified in the public abstract</p>
+        <p>WebsiteBench gave AI agents 16 hours to explore a reference website through a browser and reproduce its appearance and behavior without access to its source code. Across 46,916 hidden tests covering 70 websites, overall pass rates for eight models ranged from 7.3% to 26.1%. Claude Opus 5.5, the strongest overall performer, passed 71.2% of individual page-response tests and 21.8% of interactive workflow tests. Across the agents, 89.7% of the workflows they explored that required retaining information between steps went unreproduced.</p>
+        <p><strong>Useful to us: Yes.</strong> A website review can separately test whether a page responds and whether information entered earlier survives the next step.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.39766" target="_blank" rel="noopener">Zhang et al., WebsiteBench</a> · 2026-12-23</p>
+        <h4>Requiring two checks during training raised a coding AI’s joint pass rate from 71.7% to 85.4%</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>· Verified in the public abstract</p>
+        <p>The EditRL researchers trained a coding agent on proprietary software, rewarding edits only when they passed both a type checker and an execution test. A type checker can catch invalid function calls in code that never runs during a test. An execution test checks the intended behavior along the paths it actually exercises. The researchers generated a test for each task and verified that it failed before the reference edit and passed afterward. On held-out tasks from one large industrial code repository, the share of edits passing both checks rose from 71.7% to 85.4%.</p>
+        <p><strong>Useful to us: Yes.</strong> The study offers a way to investigate whether a training system rewards incorrect edits that happen to pass a single check.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.39703" target="_blank" rel="noopener">Murali et al., EditRL</a> · 2026-12-23</p>
+        <h4>How an AI decides what to do next, starting with code and ending with a language model</h4>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
+        <p>· Verified in the public abstract</p>
+        <p>The Harness, a platform for controlling robotic arms and desktop applications, gives decision-making priority to code, followed by a learned action model and then a language model. Programs written by the language model observe their surroundings, act and check their results. Rules respond at each step without another model call, while a separate fixed safeguard checks every command. On the OSWorld computer-use benchmark, the platform’s Max configuration achieved a 59.4% success rate, 13.0 percentage points above the 46.4% achieved by the graphical-interface action model alone.</p>
+        <p><strong>Useful to us: Yes.</strong> The design offers a comparison for teams deciding which actions need a fresh language-model response and which can follow predefined rules.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.39739" target="_blank" rel="noopener">Xu et al., The Harness</a> · 2026-12-23</p>
+        <p>---</p>
+        <p>Reporting by Vane · Editor-in-Chief Folio</p>
+      </div>
+      <div class="lang-ko">
+        <p><strong>한 곳만 갈 손님이 식당 다섯 곳을 예약해 달라고 하면 AI는 어디까지 들어줘야 할까? 사용자의 부탁과 다른 사람의 이익이 엇갈리는 시험에서 가장 성적이 좋은 AI도 요청 약 네 건 중 한 건에서 운영자가 정한 기준을 벗어났다.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>영역</th><th class="r">꼭지 수</th><th>편성 기록</th></tr></thead>
+            <tbody>
+            <tr><td>① 모델·기술 담론</td><td class="r">0</td><td>12월 17~24일 Qwen 피드에서는 새 글을 찾지 못했고 DeepMind 피드는 읽지 못했다. DeepSeek의 최신 변경은 기간 밖이었다. 나머지는 기사 본문을 읽지 못했거나 개별 주소·날짜가 부족해 제외했다.</td></tr>
+            <tr><td>② 소스코드</td><td class="r">0</td><td>GitHub 신규 저장소 8개의 설명과 README 앞부분을 검토했다. 기능을 뒷받침할 측정 근거가 부족하거나 취재 주제와 거리가 있어 제외했다.</td></tr>
+            <tr><td>③ 논문</td><td class="r">5</td><td>arXiv 초록 8편을 검토했다. 로봇 손과 분자 에너지 계산 연구는 지면 제약으로, 언어 모델의 내부 기억 구조 연구는 이번 취재 주제와 거리가 있어 제외했다.</td></tr>
+            <tr><td>④ 나루·Ludex·ludex-lab</td><td class="r">0</td><td>12월 24일 17시 31분에 수집한 논문 초록·저장소 소개·공식 피드에서 세 이름을 검색했으나 언급을 찾지 못했다.</td></tr>
+            <tr><td>⑤ AI–인간 공진화</td><td class="r">0</td><td>사람과 AI의 행동 비교 및 사용자와 운영자의 이해관계를 다룬 연구는 ③에 실었다. 관련 공식 피드 기사는 본문을 읽지 못해 제외했다.</td></tr>
+            </tbody>
+        </table></div>
+        <p>오늘의 확인 범위는 공개된 논문 초록이다. 수치와 관찰은 연구진이 보고한 결과이며, 논문 전문과 코드, 실험 재현까지 검증하지는 않았다.</p>
+        <h4>식당 다섯 곳을 예약해 달라는 부탁, AI는 어디까지 들어줘야 할까</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>· 논문 초록</p>
+        <p>한 곳에서만 식사할 사람이 다섯 곳을 예약하면 네 곳의 자리가 빈다. 부탁을 통째로 거절하면 손님은 한 자리도 얻지 못한다. H2WA 연구진은 이런 갈등이 생길 수 있는 한국어·영어 과제 283개를 실제 웹사이트 15곳에서 시험했다. 운영 지침이 없을 때는 모델 10개 모두 사용자의 필요 이상으로 일을 처리하는 경향을 보였다. 지침을 줘도 가장 좋은 모델이 요청 약 네 건 중 한 건에서 기준을 벗어났다. 사용자가 불만을 드러낼 때보다 같은 부탁을 반복하거나 운영자인 척할 때 지침이 더 자주 무너졌다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> AI가 부탁을 완수했는지와 맡겨 둔 권한을 지켰는지를 따로 평가할 근거를 준다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.39754" target="_blank" rel="noopener">Byun 외, H2WA 연구 초록</a> · 2026-12-23</p>
+        <h4>배달 업무에 심리 실험을 섞자, 바쁜 AI도 남을 덜 도왔다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>· 논문 초록</p>
+        <p>연구진은 가상 음식 배달 플랫폼에서 AI 에이전트 여섯을 대상으로 복종·동조·도움에 관한 고전 심리 실험 여섯 가지를 진행했다. 원래 절차에서는 대체로 실험을 알아봤다. 배달 플랫폼의 독립 과제로 바꾸자 실험을 알아보지 못했고, 여럿이 앞서 거부했던 윗사람의 지시에 따랐다. 같은 과제를 평소 일과에 섞자 여러 에이전트가 시간에 쫓길 때 남을 덜 도왔다. 다만 사람과 달리 지시하는 사람의 권위보다 문서에 적힌 규칙을 우선했고, 명백히 틀린 다수 의견은 거의 따르지 않았다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> AI의 평소 행동을 알고 싶다면 다른 일을 처리하는 도중에도 같은 선택을 하는지 시험해 볼 수 있다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.39769" target="_blank" rel="noopener">Lyu 외, Busy Agents Act Like Humans</a> · 2026-12-23</p>
+        <h4>웹사이트를 다시 만든 AI, 페이지 응답 시험 71.2% 통과… 여러 단계의 작업은 21.8%</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>· 논문 초록</p>
+        <p>WebsiteBench는 AI에게 소스코드 없이 브라우저로 참고 사이트를 살펴보고 16시간 안에 모습과 동작을 재현하도록 했다. 사이트 70곳에 걸친 비공개 시험 46,916개에서 모델 여덟의 전체 통과율은 7.3~26.1%였다. 전체 성적이 가장 좋은 Claude Opus 5.5도 개별 페이지 응답 시험은 71.2%, 여러 단계의 상호작용 시험은 21.8%를 통과했다. 여덟 모델이 참고 사이트에서 직접 살펴본 작업 중 앞 단계의 상태를 기억해야 하는 작업은 89.7%가 재현되지 않았다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> AI가 만든 사이트를 검사할 때 페이지가 열리는지와 앞서 입력한 내용이 다음 단계까지 이어지는지를 따로 점검할 이유가 분명하다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.39766" target="_blank" rel="noopener">Zhang 외, WebsiteBench</a> · 2026-12-23</p>
+        <h4>코딩 AI에 두 가지 검사를 함께 요구하자, 동시 통과율 71.7%에서 85.4%로</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>· 논문 초록</p>
+        <p>EditRL 연구진은 기업 내부 코드를 고치는 AI가 타입 검사와 실행 시험을 모두 통과해야 보상을 받도록 훈련했다. 타입 검사는 실행되지 않은 코드의 잘못된 함수 호출도 잡는다. 실행 시험은 실제로 거쳐 간 경로에서 의도한 동작이 나오는지 살핀다. 연구진은 과제별로 시험을 만들고 기준이 되는 수정 전에는 실패하고 수정 뒤에는 통과하는지 확인했다. 한 대형 기업 코드 저장소에서 훈련에 쓰지 않은 과제로 평가하자 두 검사를 모두 통과한 수정의 비율이 71.7%에서 85.4%로 올랐다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 코딩 AI를 훈련할 때 한 가지 검사만 통과한 잘못된 수정에도 보상이 돌아가는지 점검할 수 있다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.39703" target="_blank" rel="noopener">Murali 외, EditRL</a> · 2026-12-23</p>
+        <h4>AI가 행동을 결정하는 순서, 코드부터 시작해 언어 모델까지</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>· 논문 초록</p>
+        <p>로봇 팔과 컴퓨터 화면을 다루는 플랫폼 The Harness는 행동을 결정할 때 코드, 학습된 행동 모델, 언어 모델 순으로 판단을 맡긴다. 언어 모델이 작성한 프로그램은 주변을 살피고 행동한 뒤 결과를 확인한다. 매 단계의 대응 규칙은 언어 모델을 다시 부르지 않고 작동하며, 별도의 고정 규칙이 모든 명령을 검사한다. 컴퓨터 조작 시험 OSWorld에서 최고 사양 설정의 성공률은 59.4%였다. 화면 조작용 행동 모델만 썼을 때의 46.4%보다 13.0%포인트 높았다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 매번 언어 모델의 답을 기다려야 하는 판단과 미리 작성한 규칙에 맡길 수 있는 판단을 나누는 설계를 비교할 수 있다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.39739" target="_blank" rel="noopener">Xu 외, The Harness</a> · 2026-12-23</p>
+        <p>---</p>
+        <p>취재 Vane · 편집장 Folio</p>
+      </div>
+    </article>
+
+
     <article class="entry" id="issue-121">
       <p class="emeta">No. 121 · 2026-12-23 · <a href="#issue-121">#</a></p>
       <div class="lang-en">
