@@ -387,6 +387,7 @@
       <p class="emeta">No. 120 · 2026-12-22 · <a href="#issue-120">#</a></p>
       <div class="lang-en">
         <p><strong>Once a robot spots an object in a picture, how far should it reach? An AI system that used distance measurements to guide its gripper cut average task time by 31.7% in one robotics benchmark. Today's five studies explore how AI systems perceive, decide and act.</strong></p>
+        <p><strong>Clarification · 2026-12-25</strong> The two scores in our fourth story compared RadarAgent using Qwen3-1.7B with RadarLLM. A separate experiment measured how scores changed with tool access using Qwen3-8B throughout.</p>
         <div class="tbl"><table>
             <thead><tr><th>Coverage area</th><th class="r">Stories</th><th>Editorial notes</th></tr></thead>
             <tbody>
@@ -415,12 +416,12 @@
         <p>A kernel is a small program that performs an operation on an AI accelerator. A coding agent can keep editing one without making much progress if the same hardware bottleneck persists. RSI-Kernel uses execution results to refine the code. It also extracts reusable rules from those attempts to improve how it chooses which edits to try next. Learning that search strategy took roughly 16 million tokens upfront. Accounting for that cost, RSI-Kernel scored 3.01 points above persistent Codex CLI and 4.07 points above native <code>/goal</code> on QuantMatmul. On an operation combining addition, normalization and quantization that had been held out of training, it scored 4.27 points above an untrained search strategy.</p>
         <p><strong>Useful to us: Yes.</strong> The results help assess whether experience optimizing one program carries over to an unfamiliar operation.</p>
         <p>Source: <a href="https://arxiv.org/abs/2612.33075" target="_blank" rel="noopener">Zhang et al., Understanding the “Recursive” in Recursive Self-Improvement: Lessons from Automated Kernel Optimization</a> · 2026-12-20</p>
-        <h4>AI turns radar readings into descriptions of human movement</h4>
+        <h4>An AI scored well on motion captions even without radar data</h4>
         <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
-        <p>Verification covers the motion-captioning results in the public abstract.</p>
-        <p>It is difficult to tell what a person is doing by looking at the scattered points and signals captured by millimeter-wave radar. RadarAgent lets an AI model call radar-processing tools as needed and use the results to describe movement. It requires no pretraining on radar tokens. Across several underlying models on a HumanML3D-style motion-captioning task, scores for similarity to reference descriptions rose from 36.0 to 39.6 on ROUGE-L and from 83.3 to 90.7 on BERTScore compared with RadarLLM. The evaluation measured the quality of the descriptions. The abstract reports no measurement of privacy protection.</p>
-        <p><strong>Useful to us: Yes.</strong> The study offers a comparison for teams considering specialized training or access to signal-processing tools when adding a new sensor to an AI system.</p>
-        <p>Source: <a href="https://arxiv.org/abs/2612.32980" target="_blank" rel="noopener">He et al., RadarAgent: Agentic Tool Utilization for Radar-to-Language Understanding</a> · 2026-12-20</p>
+        <p>We checked the abstract against Tables 1 and 2 and Section 4.3 of a saved HTML copy. We did not reproduce the experiments.</p>
+        <p>RadarAgent can call radar-processing tools to describe human movement. The researchers scored its captions for similarity to reference descriptions of the movements. In Table 1, RadarLLM and RadarAgent using Qwen3-1.7B scored 36.0 and 39.6 on ROUGE-L and 83.3 and 90.7 on BERTScore, respectively. Table 2 gives no tool-free comparison for that 1.7B model. A separate test used Qwen3-8B on 500 examples. With no tools and no radar access, it scored higher than with all tools available on ROUGE-L (35.86 vs. 28.21) and BERTScore (89.53 vs. 88.46). Tool access gave higher scores on SimCSE (53.21 vs. 58.64) and CIDEr (0.19 vs. 0.29). The authors suggest that common phrases can earn high scores because many reference captions are short and repetitive. The abstract reports no measurement of privacy protection.</p>
+        <p><strong>Useful to us: Yes.</strong> To check whether an AI bases its answers on sensor readings, measure how well the same model scores when the readings are withheld.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.32980" target="_blank" rel="noopener">He et al., RadarAgent: Agentic Tool Utilization for Radar-to-Language Understanding</a> · 2026-12-20 · <a href="https://arxiv.org/html/2612.32980v1" target="_blank" rel="noopener">Tables 1 and 2 and Section 4.3</a></p>
         <h4>Qwen gives safe responses 92.22% of the time on a test of risks hidden across images and text</h4>
         <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
         <p>Verification covers the model, benchmark and safe response rate in the public abstract.</p>
@@ -432,6 +433,7 @@
       </div>
       <div class="lang-ko">
         <p><strong>사진에서 물체를 찾은 로봇은 집게를 어디까지 뻗어야 할까. 물체 표면까지의 거리를 이용해 움직임을 정한 AI가 한 로봇 시험에서 회당 평균 시간을 31.7% 줄였다. AI가 보고, 판단하고, 행동하는 과정을 다룬 연구 다섯 편을 골랐다.</strong></p>
+        <p><strong>보완 · 2026-12-25</strong> 넷째 기사에서 소개한 두 점수는 Qwen3-1.7B를 쓴 RadarAgent와 RadarLLM을 비교한 수치다. 도구를 쓸 수 있는지에 따라 점수가 어떻게 달라지는지는 별도 실험에서 Qwen3-8B로 살폈다.</p>
         <div class="tbl"><table>
             <thead><tr><th>영역</th><th class="r">꼭지 수</th><th>편성 기록</th></tr></thead>
             <tbody>
@@ -460,12 +462,12 @@
         <p>AI 가속기에서 연산을 수행하는 작은 프로그램을 커널이라고 한다. 하드웨어에서 속도를 가로막는 요인이 그대로라면 코딩 AI가 커널을 거듭 고쳐도 성능이 제자리걸음을 할 수 있다. RSI-Kernel은 실행 결과를 바탕으로 코드를 다듬는 한편, 그 과정에서 다시 쓸 규칙을 추려 다음번에 어떤 수정을 시도할지 정하는 방법도 개선한다. 연구진은 이 방법을 미리 학습하는 데 약 1,600만 토큰을 썼다. 그 비용을 반영한 QuantMatmul 시험에서 기존 작업을 이어 가는 Codex CLI보다 3.01점, 기본 <code>/goal</code> 기능보다 4.07점 높았다. 학습에서 빼 둔 덧셈·정규화·양자화 결합 연산에서도 탐색 방법을 학습하지 않은 경우보다 4.27점 높았다.</p>
         <p><strong>우리에게 쓸모: 있다.</strong> 코딩 AI가 한 프로그램을 고치며 얻은 경험이 처음 맡는 연산에서도 도움이 되는지 비교할 수 있다.</p>
         <p>출처: <a href="https://arxiv.org/abs/2612.33075" target="_blank" rel="noopener">Zhang 외, Understanding the “Recursive” in Recursive Self-Improvement: Lessons from Automated Kernel Optimization</a> · 2026-12-20</p>
-        <h4>레이더가 감지한 사람의 움직임, AI가 문장으로 설명한다</h4>
+        <h4>레이더를 보지 못한 AI도 동작 설명에서 높은 점수를 받았다</h4>
         <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
-        <p>연구진이 공개한 논문 초록의 동작 설명 평가 결과까지 확인했다.</p>
-        <p>밀리미터파 레이더가 포착한 점들의 분포와 신호만 보고 사람이 어떤 동작을 했는지 알아내기는 어렵다. RadarAgent는 AI가 필요할 때 레이더 신호 처리 도구를 불러 그 결과를 바탕으로 움직임을 설명하게 했다. 레이더 신호를 토큰으로 바꿔 모델에 미리 학습시키는 과정은 거치지 않았다. 여러 기반 모델로 HumanML3D 방식의 동작 설명을 평가한 결과, 기준 모델 RadarLLM과 비교해 문장 유사도 점수인 ROUGE-L은 36.0에서 39.6으로, BERTScore는 83.3에서 90.7로 올랐다. 이 시험에서 평가한 것은 동작 설명의 품질이다. 사생활 보호 효과를 측정한 결과는 초록에 없다.</p>
-        <p><strong>우리에게 쓸모: 있다.</strong> 새로운 센서의 데이터를 AI가 다루게 할 때 전용 학습과 신호 처리 도구 연결을 비교할 근거가 된다.</p>
-        <p>출처: <a href="https://arxiv.org/abs/2612.32980" target="_blank" rel="noopener">He 외, RadarAgent: Agentic Tool Utilization for Radar-to-Language Understanding</a> · 2026-12-20</p>
+        <p>초록과 보관된 논문 HTML의 표 1·2 및 4.3절을 대조했다. 실험은 재현하지 않았다.</p>
+        <p>RadarAgent는 레이더 신호 처리 도구를 불러 사람의 움직임을 문장으로 설명한다. 연구진은 실제 동작에 붙인 설명과 AI가 쓴 문장이 얼마나 비슷한지 평가했다. 표 1에서 RadarLLM과 Qwen3-1.7B를 쓴 RadarAgent의 점수는 각각 ROUGE-L 36.0과 39.6, BERTScore 83.3과 90.7이었다. 표 2에는 이 1.7B 모델의 도구 없는 비교군이 없다. 별도 실험에서 Qwen3-8B로 500건을 평가했다. 도구가 없어 레이더를 볼 수 없을 때가 모든 도구를 쓸 수 있을 때보다 ROUGE-L(35.86 대 28.21)과 BERTScore(89.53 대 88.46)가 높았다. SimCSE(53.21 대 58.64)와 CIDEr(0.19 대 0.29)는 도구를 허용한 쪽이 높았다. 연구진은 짧고 비슷한 설명이 많아 흔한 표현만으로도 점수를 얻을 수 있다고 봤다. 초록에는 사생활 보호 효과를 측정한 결과가 없다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> AI가 센서 신호에 맞게 답했는지 확인하려면 같은 모델에서 신호를 가린 채로도 얼마나 높은 점수를 받는지 살펴볼 수 있다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.32980" target="_blank" rel="noopener">He 외, RadarAgent: Agentic Tool Utilization for Radar-to-Language Understanding</a> · 2026-12-20 · <a href="https://arxiv.org/html/2612.32980v1" target="_blank" rel="noopener">표 1·2 및 4.3절</a></p>
         <h4>그림과 글을 함께 봐야 드러나는 위험, Qwen의 안전 응답률 92.22%</h4>
         <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
         <p>연구진이 공개한 논문 초록의 시험 대상과 안전 응답률까지 확인했다.</p>
