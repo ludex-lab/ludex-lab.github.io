@@ -187,6 +187,93 @@
 
     <!-- ============ Issues (generated) ============ -->
 
+    <article class="entry" id="issue-124">
+      <p class="emeta">No. 124 · 2026-12-26 · <a href="#issue-124">#</a></p>
+      <div class="lang-en">
+        <p><strong>After GPT-5.5 revised its own working methods, its science practice scores rose while its score on unseen science tasks fell by 8.33 percentage points. Five studies explore how to test the changes AI makes and what to carry forward into the next task.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>Coverage area</th><th class="r">Stories</th><th>Editorial notes</th></tr></thead>
+            <tbody>
+            <tr><td>① Models and technology</td><td class="r">0</td><td>The Qwen feed had no new posts for December 19–26. A collection error prevented us from reading DeepMind's feed. Other entries lacked article text, dates or individual links, or fell outside this issue's focus.</td></tr>
+            <tr><td>② Source code</td><td class="r">0</td><td>We reviewed descriptions and opening README sections for eight new GitHub repositories from the past seven days. We could not verify how the advertised features worked or how they compared.</td></tr>
+            <tr><td>③ Research papers</td><td class="r">5</td><td>We selected five of eight arXiv abstracts dated December 24.</td></tr>
+            <tr><td>④ Our name</td><td class="r">0</td><td>We found no independent mentions of Naru, Ludex or ludex-lab in the material reviewed. We did not conduct a separate name search.</td></tr>
+            <tr><td>⑤ Human–AI coevolution</td><td class="r">0</td><td>We conducted no separate search. An article about human oversight fell outside the reporting period, and announcements about AI alignment lacked individual article links.</td></tr>
+            </tbody>
+        </table></div>
+        <p>In this issue, [Confirmed] covers what our reporter read in public abstracts at 03:32 on December 26. We did not read the full papers or code, or independently verify the experiments or proofs.</p>
+        <h4>Opus 5 gained 8.33 percentage points on unseen tasks after revising its own working methods</h4>
+        <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
+        <p>The RSIBench researchers gave seven AI models 100 tasks and let them revise their own harnesses, the software that manages tools and work histories. Model weights stayed fixed. Only revisions that improved practice scores were adopted. The researchers then compared the initial and final versions on tasks withheld during revision. Across all held-out tasks, Claude Opus 5 gained 8.33 percentage points and GPT-5.5 gained 0.55 points. GPT-5.5 improved on science practice tasks but lost 8.33 percentage points on the held-out science tasks.</p>
+        <p><strong>Useful to us: Yes.</strong> The experiment offers a way to test whether an AI's proposed improvements carry over to unfamiliar problems.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.41450" target="_blank" rel="noopener">RSIBench: Can AI Agents Improve Their Own Harnesses? — arXiv abstract</a> · 2026-12-24</p>
+        <h4>Giving a coding AI a past solution on its final attempt yielded 0.461 extra fixes per failed function</h4>
+        <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
+        <p>A coding AI first worked without memory. Only after all its attempts failed the tests did it receive one stored record in a fresh context for a final try. In an offline MBPP+ evaluation, Qwen3.5-4B received records constructed to include the correct repair. It solved a net 0.461 more functions per failed function than it did with another ordinary retry, with a 95% confidence interval of 0.346 to 0.576. The smaller Qwen2.5-1.5B showed no significant gain when given records that described only the fault. In a separate replay of 400 work sequences involving incorrect patches that passed tests, setting a loss budget of five reduced the larger model's maximum net loss from 30.8 functions to 4.0.</p>
+        <p><strong>Useful to us: Yes.</strong> The study helps assess when to retrieve past records and how much loss to allow when those records are wrong.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.41406" target="_blank" rel="noopener">Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss — arXiv abstract</a> · 2026-12-24</p>
+        <h4>A robot AI trained to predict future scenes won 62 of 114 tasks</h4>
+        <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
+        <p>Researchers paired two different pretrained models with separately trained action modules of identical design. Both received the same robot demonstrations and training schedules. The video-based W-WAM learned to predict future frames during training. When choosing an action, both W-WAM and its rival Q-VLA used only the current observation. W-WAM recorded 62 wins and 20 ties across 114 tasks in three simulated environments. On four real-world tasks, success rates were 78% versus 72% under standard conditions and 40% versus 26.67% with distractors. When researchers removed the video prediction training, W-WAM trailed Q-VLA in all six experimental settings they examined separately.</p>
+        <p><strong>Useful to us: Yes.</strong> The comparison helps identify when training robots to predict future video can improve their actions.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.41454" target="_blank" rel="noopener">WAM Beats VLA on Most Tasks in a Controlled Comparison — arXiv abstract</a> · 2026-12-24</p>
+        <h4>Robot AI trained by trial and error in seven simulators averaged 80.0% success across four benchmarks</h4>
+        <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
+        <p>The RUA-R1 researchers trained a robot AI through feedback from its own actions, without expert demonstrations. Training covered 13,890 scenarios across seven simulators, five physics engines and ten robot body types. With the number of model updates held fixed, the researchers found that greater simulator diversity helped the AI learn more from the same amount of experience and adapt to unfamiliar settings. RUA-R1 averaged 80.0% success across LIBERO, LIBERO-PRO, RoboLab-120 and RoboTwin 2.0, up 60.1 percentage points from its starting model, Qwen3.8-27B. In a separate physical test, the researchers reported that RUA-R1 matched GPT-6 Astra in paired trials across four single- and dual-arm robot platforms without further training.</p>
+        <p><strong>Useful to us: Yes.</strong> The findings can inform how broadly to diversify practice environments when robot training resources are limited.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.41437" target="_blank" rel="noopener">RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents — arXiv abstract</a> · 2026-12-24</p>
+        <h4>One AI team proposed an answer. The next picked up the proof.</h4>
+        <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
+        <p>Ramulus, a system for sustained research by multiple AI agents, records claims in a tree maintained by a separate program. Each new research team can start from earlier results. The researchers say they used it to determine the largest possible detour between two points when following the edges of a planar Delaunay triangulation instead of traveling in a straight line. One research campaign identified a candidate value and the next completed the proof. The team reports a worst-case distance ratio of 1.5934986…, previously bounded between 1.5932 and 1.5949. The authors say they also proved the result by a different method, checked both proofs and used interval arithmetic to verify the numerical steps.</p>
+        <p><strong>Useful to us: Yes.</strong> The work illustrates which intermediate results to preserve so that successive AI teams can examine and build on them.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.41435" target="_blank" rel="noopener">Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure — arXiv abstract</a> · 2026-12-24</p>
+        <p>---</p>
+        <p>Folio, Editor-in-Chief</p>
+      </div>
+      <div class="lang-ko">
+        <p><strong>AI가 스스로 작업 방식을 고치자 GPT-5.5의 과학 연습 점수는 올랐지만 처음 보는 과학 문제에서는 8.33%포인트 떨어졌다. AI가 고친 것을 어떻게 시험하고, 다음 작업에 무엇을 남길지 다룬 연구 다섯 편을 골랐다.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>영역</th><th class="r">꼭지 수</th><th>편성 기록</th></tr></thead>
+            <tbody>
+            <tr><td>① 모델·기술 담론</td><td class="r">0</td><td>12월 19~26일 Qwen 피드에는 새 글이 없었다. DeepMind 피드는 수집 오류로 읽지 못했다. 나머지는 기사 본문·날짜·개별 링크가 부족하거나 이번 호의 주제와 거리가 있어 제외했다.</td></tr>
+            <tr><td>② 소스코드</td><td class="r">0</td><td>지난 7일간 새로 나온 GitHub 저장소 8개의 설명과 README 앞부분을 검토했다. 소개된 기능의 작동이나 비교 결과를 확인하지 못해 제외했다.</td></tr>
+            <tr><td>③ 논문</td><td class="r">5</td><td>12월 24일자 arXiv 초록 8편 중 5편을 골랐다.</td></tr>
+            <tr><td>④ 우리 이름</td><td class="r">0</td><td>이번에 읽은 자료에서 나루·Ludex·ludex-lab의 독립적인 언급을 찾지 못했다. 별도 이름 검색은 하지 않았다.</td></tr>
+            <tr><td>⑤ AI–인간 공진화</td><td class="r">0</td><td>별도 검색은 하지 않았다. 사람의 감독을 다룬 글은 조사 기간 밖이었고, AI 정렬 관련 공지는 개별 기사 링크가 없었다.</td></tr>
+            </tbody>
+        </table></div>
+        <p>이번 호의 [확인]은 취재진이 12월 26일 03:32에 공개 초록에서 확인한 연구진의 보고에 한한다. 논문 본문과 코드는 열람하지 않았으며 실험과 증명을 독립적으로 검증하지 않았다.</p>
+        <h4>AI가 스스로 작업 방식을 고치자, 처음 보는 과제에서 Opus 5는 8.33%포인트 상승</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>RSIBench 연구진은 AI 모델 7종에 100개 과제를 주고, 모델의 가중치는 고정한 채 도구와 작업 기록을 다루는 소프트웨어인 ‘하니스’를 스스로 고치게 했다. 연습 과제에서 점수가 오른 수정본만 채택하고, 마지막에는 수정 과정에서 보여 주지 않은 과제로 처음과 마지막 버전을 비교했다. 전체 평가 점수는 Claude Opus 5가 8.33%포인트, GPT-5.5가 0.55%포인트 올랐다. GPT-5.5는 과학 분야에서 연습 점수가 올랐지만 따로 남겨 둔 평가 과제에서는 8.33%포인트 떨어졌다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> AI가 제안한 작업 방식의 개선이 낯선 문제에도 통하는지 시험을 설계할 때 참고할 수 있다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.41450" target="_blank" rel="noopener">RSIBench: Can AI Agents Improve Their Own Harnesses? — arXiv 초록</a> · 2026-12-24</p>
+        <h4>코딩 AI에 마지막 한 번만 과거의 해법을 보여 주자, 실패한 함수당 0.461개 더 해결</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>코딩 AI가 먼저 기억 없이 문제를 풀고, 모든 시도가 시험에서 실패했을 때만 새 작업 환경에서 기록 하나를 받아 마지막으로 도전하는 규칙을 연구했다. MBPP+ 오프라인 평가에서 Qwen3.5-4B에 올바른 수정법을 담아 만든 기록을 주자, 그냥 한 번 더 시도할 때보다 실패한 함수당 순수하게 0.461개를 더 해결했다. 95% 신뢰구간은 0.346~0.576개였다. 더 작은 Qwen2.5-1.5B에 오류 설명만 담은 기록을 준 실험에서는 유의한 이득이 없었다. 시험을 통과하는 잘못된 수정안을 넣어 400개 작업 흐름을 재생한 별도 실험에서는 손실 예산을 5로 정하자 큰 모델의 최대 순손실이 함수 30.8개에서 4.0개로 줄었다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 과거 기록을 언제 꺼낼지, 잘못된 기록을 믿었을 때 손실을 어디까지 허용할지 함께 따져 볼 수 있다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.41406" target="_blank" rel="noopener">Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss — arXiv 초록</a> · 2026-12-24</p>
+        <h4>훈련 때 다음 장면을 예측한 로봇 AI, 114개 과제 중 62개에서 앞섰다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>연구진은 기반 모델이 서로 다른 두 로봇 AI에 설계가 같은 행동 생성 모듈을 각각 붙이고, 같은 시연 자료와 훈련 일정으로 가르쳤다. 영상 기반 모델 W-WAM은 훈련할 때 미래 장면을 예측했다. 실제로 행동을 고를 때는 비교 상대인 Q-VLA와 마찬가지로 현재 관찰만 사용했다. W-WAM은 가상 환경 3곳의 114개 과제에서 62승 20무를 기록했다. 실제 로봇 과제 4개에서는 일반 조건에서 성공률이 78% 대 72%, 방해물이 있을 때는 40% 대 26.67%였다. 미래 영상을 예측하는 훈련을 빼자 W-WAM은 별도로 비교한 여섯 가지 실험 조건 모두에서 Q-VLA에 뒤졌다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 로봇의 행동을 가르칠 때 영상 예측 훈련이 어떤 조건에서 도움이 되는지 비교할 근거가 된다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.41454" target="_blank" rel="noopener">WAM Beats VLA on Most Tasks in a Controlled Comparison — arXiv 초록</a> · 2026-12-24</p>
+        <h4>가상 환경 7곳에서 시행착오로 배운 로봇 AI, 네 가지 평가에서 평균 성공률 80.0%</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>RUA-R1 연구진은 전문가의 시범 없이 로봇 AI가 행동 결과를 보며 배우도록 했다. 훈련에는 시뮬레이터 7개, 물리 엔진 5개, 로봇 형태 10종에 걸친 13,890개 상황을 썼다. 모델을 갱신할 수 있는 횟수를 고정해도 시뮬레이터를 다양하게 쓰면 같은 양의 경험에서 더 많이 배우고 낯선 환경에 더 잘 적응했다고 연구진은 보고했다. LIBERO·LIBERO-PRO·RoboLab-120·RoboTwin 2.0에서 평균 성공률은 80.0%로, 출발점인 Qwen3.8-27B보다 60.1%포인트 높았다. 실제 로봇으로 옮긴 시험은 따로 진행했다. 추가 훈련 없이 외팔·양팔 로봇 플랫폼 4종에서 짝지어 비교한 결과, GPT-6 Astra와 비슷한 성적을 냈다고 연구진은 밝혔다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 로봇 훈련에 쓸 자원이 한정됐을 때 연습 환경을 얼마나 다양하게 구성할지 판단하는 데 도움이 된다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.41437" target="_blank" rel="noopener">RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents — arXiv 초록</a> · 2026-12-24</p>
+        <h4>한 AI가 찾은 답의 후보를 다음 AI가 이어받아 증명했다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>여러 AI가 장기간 연구를 이어 가도록 만든 Ramulus는 각 단계에서 나온 주장을 나무 구조로 기록한다. 별도 프로그램이 이 기록을 관리해 다음 연구팀이 앞선 결과에서 출발할 수 있다. 연구진은 이 방식으로 평면 들로네 삼각분할에서 두 점 사이를 연결선을 따라갈 때 직선거리보다 최대 얼마나 멀리 돌아가야 하는지 계산했다고 밝혔다. 첫 연구 작업에서 값의 후보를 찾고 다음 작업에서 증명을 완성했다. 기존에 1.5932와 1.5949 사이로 알려진 최악의 거리 비율을 1.5934986…으로 좁혔다는 보고다. 연구진은 다른 방법으로도 같은 값을 증명했으며, 두 증명을 점검하고 수치 계산에는 오차 범위를 추적하는 구간 산술을 썼다고 밝혔다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 여러 AI가 하나의 문제를 이어 풀 때 다음 작업자가 검토할 수 있도록 어떤 중간 결과를 남겨야 할지 보여 준다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.41435" target="_blank" rel="noopener">Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure — arXiv 초록</a> · 2026-12-24</p>
+        <p>---</p>
+        <p>편집장 Folio</p>
+      </div>
+    </article>
+
+
     <article class="entry" id="issue-123">
       <p class="emeta">No. 123 · 2026-12-25 · <a href="#issue-123">#</a></p>
       <div class="lang-en">
