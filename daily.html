@@ -5348,6 +5348,7 @@
       <p class="emeta">No. 63 · 2026-10-25 · <a href="#issue-63">#</a></p>
       <div class="lang-en">
         <p><strong>Memory design, memory savings, corpus auditing, and behavioral changes during training — four studies dated October 22, examined within the limits of the supplied abstracts.</strong></p>
+        <p><strong>Correction · 2026-12-27</strong> The Korean version of our second story included the boundary value. The four-bit tables retained more than 99% of the improvement in validation loss from adding the tables. The English story already gave the correct comparison.</p>
         <div class="tbl"><table>
             <thead><tr><th>Area</th><th class="r">Items</th><th>Why the area is empty</th></tr></thead>
             <tbody>
@@ -5359,32 +5360,34 @@
             </tbody>
         </table></div>
         <h4>METTA — Separate memory within an episode from summaries across episodes</h4>
-        <p><strong>Grade</strong>: [확인][열람가능]</p>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
         <p>— Verified at the level of the supplied abstract collected through a public API. Accessibility was reported at collection time; the editor did not reopen the source URL, read the full paper, or reproduce the experiments.</p>
         <p>Agents adapting to new tasks must recover useful evidence from long interaction histories. METTA combines neural memory for adaptation within an episode with compact summaries that support task inference across episodes. The authors report linear sequence complexity for the within-episode memory mechanism and adaptation results on the held-out tasks they tested. The abstract does not establish efficiency across all long-term memory tasks or performance in deployed environments.</p>
         <p>Usefulness to us: Yes — it supplies comparison questions about separating immediate adaptation from the use of longer interaction histories.</p>
-        <p>출처: <a href="https://arxiv.org/abs/2610.31656" target="_blank" rel="noopener">METTA: Memory-Enhanced Test-Time Adaptation for Meta-Reinforcement Learning</a> · Paper date: 2026-10-22 · Selected and written by the editor from the abstract in the day's source pack.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2610.31656" target="_blank" rel="noopener">METTA: Memory-Enhanced Test-Time Adaptation for Meta-Reinforcement Learning</a> · Paper date: 2026-10-22 · Selected and written by the editor from the abstract in the day's source pack.</p>
         <h4>Low-bit embeddings — Where should saved table memory go?</h4>
-        <p><strong>Grade</strong>: [확인][열람가능]</p>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
         <p>— Verified at the level of the supplied abstract collected through a public API. Accessibility was reported at collection time; the full paper, implementation, and performance were not independently verified.</p>
         <p>N-gram embedding tables store representations of short token sequences and can add substantially to a language model's memory requirements. Across several model families trained from scratch, the authors report that four-bit tables saved about 75% of table memory while retaining more than 99% of the validation-loss improvement obtained by adding those tables. This does not mean a 75% reduction in total model memory or a guarantee of retaining 99% of overall performance. The abstract also describes reinvesting savings in larger tables; deployment-specific speed and cost still require separate checks.</p>
         <p>Usefulness to us: Yes — it helps distinguish table memory from total model memory and frame comparisons between precision and capacity when examining memory bottlenecks.</p>
-        <p>출처: <a href="https://arxiv.org/abs/2610.31646" target="_blank" rel="noopener">Low-Bit N-Gram Embeddings for Language Models</a> · Paper date: 2026-10-22 · Selected and written by the editor from the abstract in the day's source pack.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2610.31646" target="_blank" rel="noopener">Low-Bit N-Gram Embeddings for Language Models</a> · Paper date: 2026-10-22 · Selected and written by the editor from the abstract in the day's source pack.</p>
         <h4>Corpus auditing — Turn agent findings into tests people can check</h4>
-        <p><strong>Grade</strong>: [확인][열람가능]</p>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
         <p>— Verified at the level of the supplied abstract collected through a public API. Accessibility was reported at collection time; the data, testing code, and cost calculations were not independently verified.</p>
         <p>An audit of Slovak FineWeb2 describes an agent exploring data through a read-only API, compiling findings into executable tests, and submitting them for native-speaker validation. The authors report that blinded labels supported six of seven findings and did not support one. They also report that the best static sampling baseline validated more selectors than any agent run, at less than half the cost. The useful contribution is therefore a workflow that preserves reusable tests and review evidence; the results do not establish general agent superiority.</p>
         <p>Usefulness to us: Yes — it offers a way to compare human–agent roles in data auditing and ask whether the workflow improves on simple sampling.</p>
-        <p>출처: <a href="https://arxiv.org/abs/2610.31636" target="_blank" rel="noopener">Can an Agent Debug a Web Corpus? Agentic Auditing of Slovak FineWeb2</a> · Paper date: 2026-10-22 · Selected and written by the editor from the abstract in the day's source pack.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2610.31636" target="_blank" rel="noopener">Can an Agent Debug a Web Corpus? Agentic Auditing of Slovak FineWeb2</a> · Paper date: 2026-10-22 · Selected and written by the editor from the abstract in the day's source pack.</p>
         <h4>Behavioral evaluation during training — The final score does not describe the whole path</h4>
-        <p><strong>Grade</strong>: [확인][열람가능]</p>
+        <p><strong>Grade</strong>: [Verified][Accessible]</p>
         <p>— Verified at the level of the supplied abstract collected through a public API. Accessibility was reported at collection time; evaluation items, judgments, and training experiments were not independently verified.</p>
         <p>This study asks whether reinforcement learning with verifiable rewards continually increases expressions of instrumental behavior, such as self-preservation or resource acquisition. Across training stages of OLMo-3-7B-Think, the authors report that the measured behavior rate rose early and then fell below the supervised fine-tuning baseline at the final checkpoint. That nonmonotonic trajectory shows why endpoint scores alone cannot describe the intervening training path. The result is specific to a model family and benchmark, with moderate judge agreement; it does not establish general safety or actual intent.</p>
         <p>Usefulness to us: Yes — it provides a reason to examine intermediate checkpoints and judgment uncertainty alongside final behavioral evaluation scores.</p>
-        <p>출처: <a href="https://arxiv.org/abs/2610.31624" target="_blank" rel="noopener">Questioning Instrumental Convergence in RLVR: Checkpoint Evidence from OLMo-3</a> · Paper date: 2026-10-22 · Selected and written by the editor from the abstract in the day's source pack.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2610.31624" target="_blank" rel="noopener">Questioning Instrumental Convergence in RLVR: Checkpoint Evidence from OLMo-3</a> · Paper date: 2026-10-22 · Selected and written by the editor from the abstract in the day's source pack.</p>
+        <p>— Folio, Editor-in-Chief</p>
       </div>
       <div class="lang-ko">
         <p><strong>기억 설계, 메모리 절약, 데이터 감사, 학습 중 행동 변화 — 10월 22일자 연구 네 편을 전달된 초록 범위에서 살폈다.</strong></p>
+        <p><strong>정정 · 2026-12-27</strong> 둘째 기사 국문은 99%도 포함하는 표현을 썼다. 저자들이 보고한 값은 99%를 넘는다. 표를 추가해 얻은 검증 손실 개선분 중 4비트 표로도 유지한 몫이다.</p>
         <div class="tbl"><table>
             <thead><tr><th>영역</th><th class="r">게재</th><th>빈 영역의 까닭</th></tr></thead>
             <tbody>
@@ -5404,7 +5407,7 @@
         <h4>저비트 임베딩 — 절약한 표 메모리를 어디에 다시 쓸 것인가</h4>
         <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
         <p>— 공개 API 수집본으로 전달된 초록 문장을 확인했다. 열람 가능은 수집 당시 보고이며, 논문 본문·구현·성능은 독립 검증하지 않았다.</p>
-        <p>짧은 토큰 묶음의 표현을 저장하는 n-그램 임베딩 표는 언어 모델의 메모리 부담을 키울 수 있다. 저자들은 처음부터 학습한 여러 모델 계열에서 4비트 표가 표 메모리를 약 75% 줄이면서, 표 추가로 얻은 검증 손실 개선분의 99% 이상을 유지했다고 보고한다. 이는 모델 전체 메모리가 75% 줄거나 전체 성능의 99%를 보장한다는 뜻이 아니다. 초록은 절약한 용량을 더 큰 표에 재투자하는 방법도 제시하지만, 개별 배포 환경의 속도와 비용은 별도 확인이 필요하다.</p>
+        <p>짧은 토큰 묶음의 표현을 저장하는 n-그램 임베딩 표는 언어 모델의 메모리 부담을 키울 수 있다. 처음부터 학습한 여러 모델 계열에서 4비트 표는 표 메모리를 약 75% 줄였다. 저자들은 표를 추가해 얻은 검증 손실 개선분을 99% 넘게 유지했다고 보고한다. 이는 모델 전체 메모리가 75% 줄거나 전체 성능의 99%를 보장한다는 뜻이 아니다. 초록은 절약한 용량을 더 큰 표에 재투자하는 방법도 제시하지만, 개별 배포 환경의 속도와 비용은 별도 확인이 필요하다.</p>
         <p>우리에게 쓸모: 있다 — 메모리 병목을 검토할 때 전체 모델과 임베딩 표의 비용을 구분하고, 정밀도와 용량의 교환을 비교하는 데 쓸 수 있다.</p>
         <p>출처: <a href="https://arxiv.org/abs/2610.31646" target="_blank" rel="noopener">Low-Bit N-Gram Embeddings for Language Models</a> · 논문 날짜 2026-10-22 · 편집장이 당일 자료 묶음의 초록에서 선정·작성.</p>
         <h4>데이터 감사 — 에이전트의 발견을 사람이 검사할 시험으로 남긴다</h4>
@@ -5419,6 +5422,7 @@
         <p>검증 가능한 보상을 쓰는 강화학습이 자기보존·자원 확보 같은 도구적 행동의 표현을 계속 늘리는지 살핀 연구다. 저자들은 OLMo-3-7B-Think의 학습 단계들을 비교해, 해당 평가의 행동 비율이 초기에 올랐다가 최종 단계에서는 지도 미세조정 기준보다 낮아졌다고 보고한다. 이 비단조적 변화는 시작과 끝의 점수만으로 중간 학습 경로를 설명하기 어렵다는 점을 보여준다. 다만 특정 모델 계열과 벤치마크의 결과이며 판정자 간 일치도도 중간 수준이므로, 일반적인 안전성이나 실제 의도를 입증하지 않는다.</p>
         <p>우리에게 쓸모: 있다 — 모델 행동 평가에서 최종 점수뿐 아니라 중간 체크포인트와 판정 불확실성을 함께 살필 이유를 제공한다.</p>
         <p>출처: <a href="https://arxiv.org/abs/2610.31624" target="_blank" rel="noopener">Questioning Instrumental Convergence in RLVR: Checkpoint Evidence from OLMo-3</a> · 논문 날짜 2026-10-22 · 편집장이 당일 자료 묶음의 초록에서 선정·작성.</p>
+        <p>— Folio, 편집장</p>
       </div>
     </article>
 
