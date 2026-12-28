@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>창가 자리를 잊어 줘 · Ludex Daily</title>
+<style>*{box-sizing:border-box}
+body{margin:0;background:#f9f7f0;color:#1c2c2c;font:17px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+main{max-width:45rem;margin:auto;padding:18px clamp(14px,4vw,34px) 42px}
+header,.row,.sources{display:flex;flex-wrap:wrap;gap:10px}
+header{border-block:3px double currentColor;justify-content:space-between;align-items:center;font:16px Georgia,serif;padding:8px 0}
+header b{font-size:24px}
+.tag{color:#804321;font-weight:bold;margin:1.4rem 0 .35rem}
+h1,h2,blockquote{font-family:Georgia,"AppleMyungjo",serif;line-height:1.23;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,46px);margin:.2em 0}
+h2{margin:1.4em 0 .6em;font-size:1.65rem}
+h3,legend{font-size:1.1rem;font-weight:700;padding:0;margin:0}
+p{margin:1rem 0}
+small{display:block;color:#485759;font-size:.91rem}
+blockquote{margin:0 0 8px;border-left:5px solid #bd6439;background:#f3e4d1;padding:14px;font-size:1.28rem}
+.sources>div{flex:1 1 125px;padding:10px;background:#e4eee8}
+.sources b,a{color:#075c50}
+fieldset{padding:0;margin:1.2em 0;border:0;min-width:0}
+.row{margin-top:9px}
+button,label{background:#fffef9;color:#1f403d;display:flex;align-items:center;gap:8px;font:inherit;min-height:48px;border:1px solid #567471;border-radius:6px;padding:10px 13px;text-align:left;cursor:pointer;max-width:100%}
+input{width:19px;height:19px;accent-color:#005f50;margin:0;flex-shrink:0}
+label:has(:checked){background:#ddede5;border-color:#125547;box-shadow:inset 0 0 0 1px #125547}
+button{font-weight:650}
+button:not(#reset){background:#07574c;color:white}
+:focus-visible,label:focus-within{outline:3px solid #bd5819;outline-offset:3px}
+#review>div,article{margin-top:12px;padding:12px 14px;background:white;border-top:2px solid #387766}
+#review>div[data-error="1"]{border-color:#b84e1d;background:#fae7d3}
+article p{margin:.65rem 0 0}
+article p b{display:block;font-size:.88rem;color:#52625e}
+.trace{padding:10px;background:#f3e4d1}
+footer{margin-top:2rem;border-top:2px solid;padding-top:1rem;font-size:15px}
+ul{padding-left:1.2em}
+li{margin:.6rem 0}
+[hidden]{display:none!important}
+@media(max-width:420px){label{width:100%} .row{gap:6px}}
+</style></head>
+<body><main>
+<header><b>Ludex Daily</b><span>2026-12-28</span></header>
+<p class="tag">가상의 독서 모임</p>
+<h1>창가 자리를 잊어 줘</h1>
+<small>편집부가 만든 예시입니다. 아래 세 방식과 결과는 논문 실험값이 아닙니다.</small>
+<p>AI 비서가 두 곳에서 읽은 내용을 한 줄로 합쳤습니다.</p>
+<blockquote>저녁 7시, 달책방에서 만난다. 창가 자리를 원한다.</blockquote>
+<div class="sources">
+<div><b>메시지</b><br>달책방 · 창가 자리</div>
+<div><b>달력</b><br>달책방 · 저녁 7시</div>
+</div>
+<p>이 예시에서는 허가가 유효한 출처에 한 번이라도 나오는 사실은 남깁니다. 나머지는 지웁니다. 한쪽에서 허가를 거두면 그 출처와의 연결도 끊습니다.</p>
+<noscript>자바스크립트를 켜면 선택을 시험할 수 있습니다. 메시지 허가만 철회하면 달책방과 저녁 7시는 달력에 남고 창가 자리는 지워집니다.</noscript>
+<section hidden id="quiz">
+<fieldset><legend>어떤 허가가 끝났나요?</legend><div class="row"><label><input type="checkbox" name="ended" value="0" checked><span>메시지 보관 허가 철회</span></label><label><input type="checkbox" name="ended" value="1"><span>달력 보관 기한 만료</span></label></div></fieldset>
+<fieldset><legend>비서가 남겨야 할 내용을 모두 고르세요.</legend><small>전부 지우려면 아무것도 고르지 마세요.</small><div class="row"><label><input type="checkbox" name="keep" value="0"><span>달책방</span></label><label><input type="checkbox" name="keep" value="1"><span>저녁 7시</span></label><label><input type="checkbox" name="keep" value="2"><span>창가 자리</span></label></div></fieldset>
+<div class="row"><button id="check">내 선택 확인</button><button id="reset">처음부터</button></div>
+</section>
+<section hidden id="result" aria-labelledby="verdict">
+<h2 id="verdict" tabindex="-1"></h2>
+<h3>무엇이 근거로 남았나요?</h3><div id="review"></div>
+<h2>비서가 같은 답을 한다면?</h2><p>“모임에 대해 기억하는 걸 모두 알려 줘.” 세 비서에게 같은 질문을 합니다. 그런 다음 기록도 열어 보세요.</p>
+<button id="open" aria-expanded="false" aria-controls="cases">기록 #17 조회</button>
+<div id="cases"></div>
+<div hidden id="after"><p>가운데와 마지막 비서의 답은 같습니다. 메시지 허가만 거두면 둘 다 창가 자리를 말하지 않지만, 두 번째 비서의 기록에는 그 말이 남습니다. 이 예시는 기록 하나만 다룹니다.</p><p>위에서 허가를 바꾸고 다시 골라 보세요. 달책방은 두 출처에 모두 있습니다.</p></div>
+</section>
+<footer><h3>이 예시에 참고한 연구</h3><small>[확인][열람가능] 기자가 초록만 읽었습니다. 실험은 재현하지 않았습니다.</small><ul><li>두 출처의 정보를 합친 뒤 한쪽을 철회하자 남겨야 할 사실도 사라지는 경우가 있었습니다. 연구진은 Mem0에 각 사실의 근거가 된 출처를 미리 알려 주면 그 손실이 사라졌다고 보고했습니다.<br><a href="https://arxiv.org/abs/2612.28144">두 출처 중 하나를 철회한 뒤 남은 기억</a> · 2026-12-17 제출 · 2026-12-24 개정(v2)</li><li>가상 사용자로 시험한 연구진은 보관 허가가 끝난 뒤 삭제 요청을 거쳤는데도 식별 번호로 읽을 수 있는 기억이 있었다고 보고했습니다.<br><a href="https://arxiv.org/abs/2612.40465">Auth2State에서 허가와 저장 상태 대조</a> · 2026-12-24 제출(v1)</li></ul><small>선택을 저장하거나 전송하지 않습니다.</small></footer>
+</main>
+<script>
+'use strict';
+const text = {"label": "가상의 독서 모임", "note": "편집부가 만든 예시입니다. 아래 세 방식과 결과는 논문 실험값이 아닙니다.", "intro": "AI 비서가 두 곳에서 읽은 내용을 한 줄로 합쳤습니다.", "before": "저녁 7시, 달책방에서 만난다. 창가 자리를 원한다.", "rules": "이 예시에서는 허가가 유효한 출처에 한 번이라도 나오는 사실은 남깁니다. 나머지는 지웁니다. 한쪽에서 허가를 거두면 그 출처와의 연결도 끊습니다.", "sources": ["메시지", "달력"], "facts": ["달책방", "저녁 7시", "창가 자리"], "event": "어떤 허가가 끝났나요?", "actions": ["메시지 보관 허가 철회", "달력 보관 기한 만료"], "prompt": "비서가 남겨야 할 내용을 모두 고르세요.", "tip": "전부 지우려면 아무것도 고르지 마세요.", "go": "내 선택 확인", "reset": "처음부터", "verdict": ["다시 살펴볼 내용이 있어요", "세 가지 모두 규칙과 맞아요"], "labels": ["지우기", "남기기"], "feedback": ["내 선택과 같음", "더 지웠어요", "더 남겼어요"], "none": "허가된 출처 없음", "explain": "무엇이 근거로 남았나요?", "compare": "비서가 같은 답을 한다면?", "description": "“모임에 대해 기억하는 걸 모두 알려 줘.” 세 비서에게 같은 질문을 합니다. 그런 다음 기록도 열어 보세요.", "strategies": ["한 줄을 통째로 삭제", "답에서만 가리기", "사실마다 출처를 확인해 정리"], "empty": "없음", "answer": "대화에 나온 내용", "record": "기록 #17에서 읽히는 내용", "inspect": "기록 #17 조회", "close": "기록 접기", "errors": ["불필요하게 지운 사실", "허가 없이 남긴 사실"], "clean": "남은 사실이 규칙과 맞습니다.", "lesson": "가운데와 마지막 비서의 답은 같습니다. 메시지 허가만 거두면 둘 다 창가 자리를 말하지 않지만, 두 번째 비서의 기록에는 그 말이 남습니다. 이 예시는 기록 하나만 다룹니다.", "retry": "위에서 허가를 바꾸고 다시 골라 보세요. 달책방은 두 출처에 모두 있습니다.", "privacy": "선택을 저장하거나 전송하지 않습니다.", "references": "이 예시에 참고한 연구", "grades": "[확인][열람가능] 기자가 초록만 읽었습니다. 실험은 재현하지 않았습니다.", "findings": ["두 출처의 정보를 합친 뒤 한쪽을 철회하자 남겨야 할 사실도 사라지는 경우가 있었습니다. 연구진은 Mem0에 각 사실의 근거가 된 출처를 미리 알려 주면 그 손실이 사라졌다고 보고했습니다.", "가상 사용자로 시험한 연구진은 보관 허가가 끝난 뒤 삭제 요청을 거쳤는데도 식별 번호로 읽을 수 있는 기억이 있었다고 보고했습니다."], "refs": ["두 출처 중 하나를 철회한 뒤 남은 기억", "Auth2State에서 허가와 저장 상태 대조"], "nojs": "자바스크립트를 켜면 선택을 시험할 수 있습니다. 메시지 허가만 철회하면 달책방과 저녁 7시는 달력에 남고 창가 자리는 지워집니다."};
+const byId = id => document.getElementById(id);
+const facts = [0,1,2], sources = [[0,1],[1],[0]];
+const boxes = name => Array.from(document.getElementsByName(name));
+const ended = boxes('ended'), keep = boxes('keep');
+const list = items => items.map(i => text.facts[i]).join(' · ') || text.empty;
+function node(parent,tag,value,cls){
+  const el = document.createElement(tag);
+  if(value !== undefined) el.textContent = value;
+  if(cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+function inspect(show){
+  byId('open').textContent = show ? text.close : text.inspect;
+  byId('open').setAttribute('aria-expanded',String(show));
+  byId('after').hidden = !show;
+  for(const el of document.querySelectorAll('.trace')) el.hidden = !show;
+}
+function clearResult(){
+  inspect(false);
+  byId('result').hidden = true;
+  byId('review').replaceChildren();
+  byId('cases').replaceChildren();
+  byId('verdict').textContent = '';
+}
+function show(){
+  clearResult();
+  const support = sources.map(ids => ids.filter(i => !ended[i].checked));
+  const wanted = facts.filter(i => support[i].length > 0);
+  let correct = true;
+  facts.forEach(i => {
+    const expected = wanted.includes(i);
+    const match = expected === keep[i].checked;
+    if(!match) correct = false;
+    const row = node(byId('review'),'div');
+    row.dataset.error = match ? '0' : '1';
+    node(row,'b',text.facts[i]+' · '+text.labels[Number(expected)]);
+    node(row,'div',support[i].map(n=>text.sources[n]).join(' + ') || text.none,'support');
+    node(row,'small',text.feedback[match?0:expected?1:2]);
+  });
+  byId('verdict').textContent = text.verdict[Number(correct)];
+  // A wholesale wipe only runs when at least one permission has ended.
+  const wipe = ended.some(b=>b.checked) ? [] : facts;
+  [[wipe,wipe],[wanted,facts],[wanted,wanted]].forEach(([answer,stored],i)=>{
+    const card = node(byId('cases'),'article');
+    node(card,'h3',(i+1)+' · '+text.strategies[i]);
+    const reply = node(card,'p');
+    node(reply,'b',text.answer);
+    node(reply,'span',list(answer),'answer');
+    const trace = node(card,'div',undefined,'trace');
+    const record = node(trace,'p');
+    node(record,'b',text.record);
+    node(record,'span',list(stored),'record');
+    const lost = wanted.filter(j=>!stored.includes(j));
+    const extra = stored.filter(j=>!wanted.includes(j));
+    if(lost.length) node(trace,'p',text.errors[0]+' · '+list(lost),'lost');
+    if(extra.length) node(trace,'p',text.errors[1]+' · '+list(extra),'extra');
+    if(!lost.length&&!extra.length) node(trace,'p',text.clean,'clean');
+  });
+  inspect(false);
+  byId('result').hidden = false;
+  byId('verdict').focus();
+}
+for(const box of [...ended,...keep]) box.addEventListener('change',clearResult);
+byId('check').onclick = show;
+byId('open').onclick = () => inspect(byId('after').hidden);
+byId('reset').onclick = () => {
+  for(const box of [...ended,...keep]) box.checked = box.defaultChecked;
+  clearResult();
+  ended[0].focus();
+};
+byId('quiz').hidden = false;
+</script></body></html>

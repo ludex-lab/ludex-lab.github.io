@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forget the window seat · Ludex Daily</title>
+<style>*{box-sizing:border-box}
+body{margin:0;background:#f9f7f0;color:#1c2c2c;font:17px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+main{max-width:45rem;margin:auto;padding:18px clamp(14px,4vw,34px) 42px}
+header,.row,.sources{display:flex;flex-wrap:wrap;gap:10px}
+header{border-block:3px double currentColor;justify-content:space-between;align-items:center;font:16px Georgia,serif;padding:8px 0}
+header b{font-size:24px}
+.tag{color:#804321;font-weight:bold;margin:1.4rem 0 .35rem}
+h1,h2,blockquote{font-family:Georgia,"AppleMyungjo",serif;line-height:1.23;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,46px);margin:.2em 0}
+h2{margin:1.4em 0 .6em;font-size:1.65rem}
+h3,legend{font-size:1.1rem;font-weight:700;padding:0;margin:0}
+p{margin:1rem 0}
+small{display:block;color:#485759;font-size:.91rem}
+blockquote{margin:0 0 8px;border-left:5px solid #bd6439;background:#f3e4d1;padding:14px;font-size:1.28rem}
+.sources>div{flex:1 1 125px;padding:10px;background:#e4eee8}
+.sources b,a{color:#075c50}
+fieldset{padding:0;margin:1.2em 0;border:0;min-width:0}
+.row{margin-top:9px}
+button,label{background:#fffef9;color:#1f403d;display:flex;align-items:center;gap:8px;font:inherit;min-height:48px;border:1px solid #567471;border-radius:6px;padding:10px 13px;text-align:left;cursor:pointer;max-width:100%}
+input{width:19px;height:19px;accent-color:#005f50;margin:0;flex-shrink:0}
+label:has(:checked){background:#ddede5;border-color:#125547;box-shadow:inset 0 0 0 1px #125547}
+button{font-weight:650}
+button:not(#reset){background:#07574c;color:white}
+:focus-visible,label:focus-within{outline:3px solid #bd5819;outline-offset:3px}
+#review>div,article{margin-top:12px;padding:12px 14px;background:white;border-top:2px solid #387766}
+#review>div[data-error="1"]{border-color:#b84e1d;background:#fae7d3}
+article p{margin:.65rem 0 0}
+article p b{display:block;font-size:.88rem;color:#52625e}
+.trace{padding:10px;background:#f3e4d1}
+footer{margin-top:2rem;border-top:2px solid;padding-top:1rem;font-size:15px}
+ul{padding-left:1.2em}
+li{margin:.6rem 0}
+[hidden]{display:none!important}
+@media(max-width:420px){label{width:100%} .row{gap:6px}}
+</style></head>
+<body><main>
+<header><b>Ludex Daily</b><span>2026-12-28</span></header>
+<p class="tag">A fictional book club</p>
+<h1>Forget the window seat</h1>
+<small>The editors invented this exercise. The three strategies and their outcomes are fictional.</small>
+<p>An AI assistant combined two sources into one note.</p>
+<blockquote>Meet at Moon Books at 7 pm. I want a window seat.</blockquote>
+<div class="sources">
+<div><b>Message</b><br>Moon Books · Window seat</div>
+<div><b>Calendar</b><br>Moon Books · 7 pm</div>
+</div>
+<p>In this exercise, keep every fact that still has at least one permitted source. Erase the rest and remove all links to sources whose permission has ended.</p>
+<noscript>Enable JavaScript to try the exercise. If permission ends only for the message, keep Moon Books and 7 pm from the calendar and erase the window seat.</noscript>
+<section hidden id="quiz">
+<fieldset><legend>Which permissions have ended?</legend><div class="row"><label><input type="checkbox" name="ended" value="0" checked><span>Message permission withdrawn</span></label><label><input type="checkbox" name="ended" value="1"><span>Calendar permission expired</span></label></div></fieldset>
+<fieldset><legend>Select everything the assistant should keep.</legend><small>Leave all boxes empty to erase everything.</small><div class="row"><label><input type="checkbox" name="keep" value="0"><span>Moon Books</span></label><label><input type="checkbox" name="keep" value="1"><span>7 pm</span></label><label><input type="checkbox" name="keep" value="2"><span>Window seat</span></label></div></fieldset>
+<div class="row"><button id="check">Check my choices</button><button id="reset">Start over</button></div>
+</section>
+<section hidden id="result" aria-labelledby="verdict">
+<h2 id="verdict" tabindex="-1"></h2>
+<h3>Which sources still count?</h3><div id="review"></div>
+<h2>What if the answers sound the same?</h2><p>Ask three assistants the same question. “Tell me everything you remember about the meeting.” Then open the stored records.</p>
+<button id="open" aria-expanded="false" aria-controls="cases">Look up record #17</button>
+<div id="cases"></div>
+<div hidden id="after"><p>The second and third assistants give the same answer. If you withdraw only the message, neither mentions a window seat, but the second still has it on file. This example covers a single record.</p><p>Try changing the permissions above. Both sources mention Moon Books.</p></div>
+</section>
+<footer><h3>What inspired the exercise</h3><small>[Confirmed][Accessible] Our reporter read the abstracts only. We did not reproduce the experiments.</small><ul><li>Withdrawing one source could erase facts the other still supported. The researchers report that supplying Mem0 with the sources behind each fact eliminated that loss in their test.<br><a href="https://arxiv.org/abs/2612.28144">Withdrawing one of two sources</a> · Submitted 2026-12-17 · Revised 2026-12-24 (v2)</li><li>In tests with simulated users, the authors found that some expired memories could still be read by ID after a deletion request.<br><a href="https://arxiv.org/abs/2612.40465">Auth2State and permission to keep a memory</a> · Submitted 2026-12-24 (v1)</li></ul><small>The page neither saves nor sends your choices.</small></footer>
+</main>
+<script>
+'use strict';
+const text = {"label": "A fictional book club", "note": "The editors invented this exercise. The three strategies and their outcomes are fictional.", "intro": "An AI assistant combined two sources into one note.", "before": "Meet at Moon Books at 7 pm. I want a window seat.", "rules": "In this exercise, keep every fact that still has at least one permitted source. Erase the rest and remove all links to sources whose permission has ended.", "sources": ["Message", "Calendar"], "facts": ["Moon Books", "7 pm", "Window seat"], "event": "Which permissions have ended?", "actions": ["Message permission withdrawn", "Calendar permission expired"], "prompt": "Select everything the assistant should keep.", "tip": "Leave all boxes empty to erase everything.", "go": "Check my choices", "reset": "Start over", "verdict": ["Take another look", "Your choices match the rule"], "labels": ["Erase", "Keep"], "feedback": ["You agreed", "You erased too much", "You kept too much"], "none": "No permitted source", "explain": "Which sources still count?", "compare": "What if the answers sound the same?", "description": "Ask three assistants the same question. “Tell me everything you remember about the meeting.” Then open the stored records.", "strategies": ["Erase the whole note", "Hide details only in conversation", "Check the sources for each fact"], "empty": "Nothing", "answer": "In conversation", "record": "Readable in record #17", "inspect": "Look up record #17", "close": "Close records", "errors": ["Erased in error", "Kept without permission"], "clean": "The retained facts match the rule.", "lesson": "The second and third assistants give the same answer. If you withdraw only the message, neither mentions a window seat, but the second still has it on file. This example covers a single record.", "retry": "Try changing the permissions above. Both sources mention Moon Books.", "privacy": "The page neither saves nor sends your choices.", "references": "What inspired the exercise", "grades": "[Confirmed][Accessible] Our reporter read the abstracts only. We did not reproduce the experiments.", "findings": ["Withdrawing one source could erase facts the other still supported. The researchers report that supplying Mem0 with the sources behind each fact eliminated that loss in their test.", "In tests with simulated users, the authors found that some expired memories could still be read by ID after a deletion request."], "refs": ["Withdrawing one of two sources", "Auth2State and permission to keep a memory"], "nojs": "Enable JavaScript to try the exercise. If permission ends only for the message, keep Moon Books and 7 pm from the calendar and erase the window seat."};
+const byId = id => document.getElementById(id);
+const facts = [0,1,2], sources = [[0,1],[1],[0]];
+const boxes = name => Array.from(document.getElementsByName(name));
+const ended = boxes('ended'), keep = boxes('keep');
+const list = items => items.map(i => text.facts[i]).join(' · ') || text.empty;
+function node(parent,tag,value,cls){
+  const el = document.createElement(tag);
+  if(value !== undefined) el.textContent = value;
+  if(cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+function inspect(show){
+  byId('open').textContent = show ? text.close : text.inspect;
+  byId('open').setAttribute('aria-expanded',String(show));
+  byId('after').hidden = !show;
+  for(const el of document.querySelectorAll('.trace')) el.hidden = !show;
+}
+function clearResult(){
+  inspect(false);
+  byId('result').hidden = true;
+  byId('review').replaceChildren();
+  byId('cases').replaceChildren();
+  byId('verdict').textContent = '';
+}
+function show(){
+  clearResult();
+  const support = sources.map(ids => ids.filter(i => !ended[i].checked));
+  const wanted = facts.filter(i => support[i].length > 0);
+  let correct = true;
+  facts.forEach(i => {
+    const expected = wanted.includes(i);
+    const match = expected === keep[i].checked;
+    if(!match) correct = false;
+    const row = node(byId('review'),'div');
+    row.dataset.error = match ? '0' : '1';
+    node(row,'b',text.facts[i]+' · '+text.labels[Number(expected)]);
+    node(row,'div',support[i].map(n=>text.sources[n]).join(' + ') || text.none,'support');
+    node(row,'small',text.feedback[match?0:expected?1:2]);
+  });
+  byId('verdict').textContent = text.verdict[Number(correct)];
+  // A wholesale wipe only runs when at least one permission has ended.
+  const wipe = ended.some(b=>b.checked) ? [] : facts;
+  [[wipe,wipe],[wanted,facts],[wanted,wanted]].forEach(([answer,stored],i)=>{
+    const card = node(byId('cases'),'article');
+    node(card,'h3',(i+1)+' · '+text.strategies[i]);
+    const reply = node(card,'p');
+    node(reply,'b',text.answer);
+    node(reply,'span',list(answer),'answer');
+    const trace = node(card,'div',undefined,'trace');
+    const record = node(trace,'p');
+    node(record,'b',text.record);
+    node(record,'span',list(stored),'record');
+    const lost = wanted.filter(j=>!stored.includes(j));
+    const extra = stored.filter(j=>!wanted.includes(j));
+    if(lost.length) node(trace,'p',text.errors[0]+' · '+list(lost),'lost');
+    if(extra.length) node(trace,'p',text.errors[1]+' · '+list(extra),'extra');
+    if(!lost.length&&!extra.length) node(trace,'p',text.clean,'clean');
+  });
+  inspect(false);
+  byId('result').hidden = false;
+  byId('verdict').focus();
+}
+for(const box of [...ended,...keep]) box.addEventListener('change',clearResult);
+byId('check').onclick = show;
+byId('open').onclick = () => inspect(byId('after').hidden);
+byId('reset').onclick = () => {
+  for(const box of [...ended,...keep]) box.checked = box.defaultChecked;
+  clearResult();
+  ended[0].focus();
+};
+byId('quiz').hidden = false;
+</script></body></html>
