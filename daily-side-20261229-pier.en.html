@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forget which pier I use · Ludex Daily</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#112f3a;--sea:#075951;--gold:#ffce6a;--line:#c1d1c9;--paper:#faf8ef}
+body{margin:0;border-top:6px solid var(--ink);background:var(--paper);color:var(--ink);font:17px/1.56 system-ui,sans-serif;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+main{width:min(100% - 32px,670px);margin:auto}
+header,footer{padding:16px 0;border-bottom:1px solid var(--ink)}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-family:Georgia,serif}
+header strong{font-size:1.45rem;letter-spacing:-.04em}
+header span,small{font-size:.87rem;letter-spacing:.04em;font-weight:700;color:var(--sea)}
+section{margin:26px 0}
+h1,h2,h3{line-height:1.26;margin:10px 0;text-wrap:balance}
+h1{font:700 clamp(2rem,6vw,3.4rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:1.45rem;display:flex;align-items:baseline;gap:10px}
+h3{font-size:1.15rem}
+p{margin:.7em 0}
+.lede p:first-of-type{font-size:1.15rem}
+.fine,footer{color:#35555a;font-size:.94rem}
+footer{border-top:1px solid var(--line);border-bottom:none;margin:26px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+thead{background:var(--ink);color:white}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line)}
+tbody th{font:700 1.6rem Georgia,serif;color:var(--sea)}
+tbody tr:nth-child(odd){background:#e6eee6}
+i,.piers b{background:var(--gold);min-width:2rem;line-height:2rem;text-align:center;font:700 1.3rem/2rem Georgia,serif;border-radius:50%}
+fieldset,legend{padding:0;margin:0 0 10px;border:none;min-width:0}
+fieldset{margin:16px 0}
+label,button,select{cursor:pointer;font:inherit;color:inherit;min-height:46px}
+label{display:flex;gap:9px;align-items:center}
+input{accent-color:var(--sea);height:1.15rem;width:1.15rem;flex:none;margin:0}
+input[type=checkbox]:checked+span{text-decoration:line-through;color:#57676b}
+.guess legend{font-weight:700}
+.guess div,#tickets,#merged{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.guess label,select{background:#fffefa;border:1px solid #8daaa3;padding:7px 10px;border-radius:4px}
+.guess label:has(:checked){background:#d6efe4;border-color:var(--sea)}
+button{padding:9px 16px;background:var(--sea);color:white;border:0;border-radius:4px;font-weight:650}
+button:disabled{cursor:default;background:#566d71;color:#fff}
+button.link{color:var(--sea);background:none;text-decoration:underline;padding:6px 0}
+:focus-visible{outline:3px solid #c44914;outline-offset:3px}
+.slip{padding:14px 20px;border-block:1px dashed var(--sea);background:#e2efe7}
+.piers{display:flex;gap:8px;flex-wrap:wrap;margin:.35em 0}
+.order{display:block;margin:18px 0;font-weight:650}
+select{display:block;width:100%;margin-top:6px;font-size:1rem}
+article{padding:10px 14px;border:1px solid var(--line);border-top:4px solid var(--sea);background:#fffefa}
+article h3{margin:4px 0 14px}
+.pair{font-weight:650;font-variant-numeric:tabular-nums;margin-bottom:8px}
+@media(max-width:540px){
+ #tickets,#merged{grid-template-columns:1fr}
+ table{font-size:.9rem}
+ td,th{padding:7px 5px}
+ .slip{padding:12px}
+}
+@media(min-width:550px){.guess div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+select{-webkit-appearance:none;appearance:none;padding-right:32px}
+.order{position:relative}
+.order::after{content:'▾';position:absolute;bottom:9px;right:13px;pointer-events:none;color:var(--sea)}
+</style></head>
+<body><main>
+<header><strong>Ludex Daily</strong><span>2026.12.29</span></header>
+<section class="lede"><small>Fictional route</small>
+<h1>Forget which pier I use</h1><p>You always board the ferry at the same pier. You ask your AI assistant to forget which one. Could someone still work it out once the name is gone?</p><p class="fine">The editors invented this exercise. Each observer uses only the timetable and the records they can see.</p></section>
+<table><thead><tr><th scope="col">Pier</th><th scope="col">Departures</th><th scope="col">Facilities</th></tr></thead>
+<tbody><tr><th scope="row">A</th><td>07:00 · 08:00</td><td>Clock tower<br>Bike rack</td></tr><tr><th scope="row">B</th><td>07:00 · 09:00</td><td>Clock tower</td></tr><tr><th scope="row">C</th><td>08:00 · 09:00</td><td>Neither</td></tr><tr><th scope="row">D</th><td>09:00</td><td>Bike rack</td></tr></tbody></table>
+<noscript>Enable JavaScript to try different choices. For example, only A has both facilities.</noscript>
+<div id="app" hidden>
+<section><h2><i>1</i>Erase the assistant’s notes</h2>
+<fieldset><legend>The original is gone. Tick each line you also want to erase. The two notes about facilities came from separate observations.</legend><label><input type="checkbox" name="notes" value="0" checked><span>Copied note · Pier A</span></label><label><input type="checkbox" name="notes" value="1"><span>My pier has a clock tower</span></label><label><input type="checkbox" name="notes" value="2"><span>My pier has a bike rack</span></label></fieldset>
+<fieldset class="guess"><legend>How many piers fit the remaining notes?</legend><div><label><input type="radio" name="guess" value="0"><span>One</span></label><label><input type="radio" name="guess" value="1"><span>Two</span></label><label><input type="radio" name="guess" value="2"><span>Three</span></label><label><input type="radio" name="guess" value="3"><span>Four</span></label></div></fieldset>
+<button id="check" disabled>Check my guess</button></section>
+<div id="reveal" hidden>
+<section class="slip"><h3 id="verdict" tabindex="-1"></h3><p>Piers that fit the assistant’s notes</p>
+<div class="piers" id="local"></div><p id="why"></p>
+<button class="link" id="edit">Change my notes</button></section>
+<section><h2><i>2</i>Two tickets at the counter</h2><p>A ticket shows only a time and works at any pier with that departure. The seller knows you always use the same pier and that your last ticket was for 08:00. Your notes and the order of search results are private.</p><p>You now tell the assistant that only 07:00 and 08:00 work. This new instruction stays out of the notes and the seller never sees it. Compare asking for 08:00 again with asking an assistant that forgot the last departure time to buy the first acceptable ticket on the list.</p>
+<label class="order">Order of search results<select id="order"></select></label>
+<div aria-live="polite" aria-atomic="true"><div id="tickets"></div><p id="observation"></p></div>
+<button id="merge" aria-expanded="false" aria-controls="union">What if someone sees both records?</button>
+<div id="union" hidden><p>Only here do we assume one person can see both the notes and the tickets. Look for piers on both lists.</p><div id="merged"></div></div></section>
+<section class="slip"><h3>Try changing one line</h3><p>Erase just the copy and the clock note. Ask for 08:00 again. Each observer has two possible piers. What happens if someone combines the records?</p><button id="reset">Start over</button></section>
+</div></div><footer>We invented the buying rules and the combined view. This exercise can’t tell us how often this happens in real services. The page does not save or send your choices.</footer>
+</main>
+<script>
+const words={"policies": ["Ask for 08:00 again", "Buy the first acceptable ticket"], "ticket": "Tickets bought", "possible": "Possible piers for the seller", "joined": "Piers that fit both records", "verdict": ["Take another look.", "You got it."], "causes": ["The copied note names A.", "A and B have clocks. A and D have bike racks. Only A has both.", "Two piers have clock towers.", "Two piers have bike racks.", "The notes are empty. All four piers fit."], "observations": ["When 08:00 comes before 07:00, both rules give you 08:00 again. Even with two tickets, A and C still fit. Try putting 07:00 first.", "Only A offers both 07:00 and 08:00. Even if you erase every note, the seller still sees the two orders."], "result": ["A and C fit both records. These clues can’t tell them apart.", "Each observer had several possibilities. Only A appears on both lists.", "At least one observer could already identify A. Combining the records still leaves only A."], "more": ["No more notes need to go.", "To leave at least two possible piers, erase all remaining notes. You still have {} to erase.", "Even erasing every note would leave only one pier. The tickets alone give away A."], "question": "Can you keep at least two piers possible?"}, ports=[["A", [7, 8], [0, 1]], ["B", [7, 9], [0]], ["C", [8, 9], []], ["D", [9], [1]]], prompts=["What if someone sees both records?", "Hide the combined view"];
+'use strict';
+const id = s => document.getElementById(s);
+const inputs = key => Array.from(document.getElementsByName(key));
+const notes = inputs('notes'), guesses = inputs('guess'), menu = id('order');
+const orders = [[7,8,9],[8,7,9],[9,8,7],[7,9,8],[8,9,7],[9,7,8]];
+const time = h => '0' + h + ':00';
+orders.forEach((order,i)=>menu.add(new Option(order.map(time).join(' → '), i)));
+function add(parent,tag,text,cls=''){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=cls;
+  parent.appendChild(el);
+  return el;
+}
+function showPiers(parent,list){
+  parent.replaceChildren();
+  list.forEach(([name])=>add(parent,'b',name));
+}
+function toggle(open){
+  id('union').hidden=!open;
+  id('merge').setAttribute('aria-expanded',String(open));
+  id('merge').textContent=prompts[Number(open)];
+}
+function invalidate(){
+  id('reveal').hidden=true;
+  toggle(false);
+  for (const key of ['tickets','merged','local','why','verdict','observation']) id(key).replaceChildren();
+  id('check').disabled=!guesses.some(x=>x.checked);
+}
+notes.forEach(x=>x.onchange=()=>{
+  guesses.forEach(g=>g.checked=false);
+  invalidate();
+});
+guesses.forEach(x=>x.onchange=invalidate);
+function localPiers(){
+  return ports.filter(([letter,,facilities]) =>
+    (notes[0].checked || letter==='A') &&
+    notes.slice(1).every((n,i)=>n.checked || facilities.includes(i)));
+}
+function paint(){
+  toggle(false);
+  const local=localPiers();
+  const order=orders[Number(menu.value)];
+  const first=order.find(t=>t===7 || t===8);
+  id('tickets').replaceChildren();
+  id('merged').replaceChildren();
+  [8,first].forEach((hour,i)=>{
+    const seller=ports.filter(([,times])=>times.includes(8) && times.includes(hour));
+    const both=local.filter(p=>seller.includes(p));
+    const card=add(id('tickets'),'article','');
+    add(card,'h3',words.policies[i]);
+    add(card,'small',words.ticket);
+    add(card,'div',[8,hour].map(time).join(' → '),'pair');
+    add(card,'small',words.possible);
+    showPiers(add(card,'div','','piers'),seller);
+    const together=add(id('merged'),'article','');
+    add(together,'h3',words.policies[i]);
+    add(together,'small',words.joined);
+    showPiers(add(together,'div','','piers'),both);
+    const why=both.length>1 ? 0 : local.length>1 && seller.length>1 ? 1 : 2;
+    add(together,'p',words.result[why]);
+    add(together,'small',words.question);
+    const left=notes.filter(n=>!n.checked).length;
+    const advice=seller.length===1 ? 2 : both.length>1 ? 0 : 1;
+    add(together,'p',words.more[advice].replace('{}',left),'advice');
+  });
+  id('observation').textContent=words.observations[Number(first===7)];
+}
+id('check').onclick=()=>{
+  const local=localPiers();
+  const correct=guesses[local.length-1].checked;
+  id('verdict').textContent=words.verdict[Number(correct)];
+  showPiers(id('local'),local);
+  const [copy,clock,rack]=notes.map(n=>!n.checked);
+  id('why').textContent=words.causes[copy?0:clock&&rack?1:clock?2:rack?3:4];
+  paint();
+  id('reveal').hidden=false;
+  id('verdict').focus();
+};
+menu.onchange=paint;
+id('merge').onclick=()=>toggle(id('union').hidden);
+id('edit').onclick=()=>notes[0].focus();
+function reset(){
+  notes.forEach((x,i)=>x.checked=i===0);
+  guesses.forEach(x=>x.checked=false);
+  menu.selectedIndex=0;
+  invalidate();
+}
+id('reset').onclick=()=>{reset();notes[0].focus()};
+reset();
+id('app').hidden=false;
+</script></body></html>

@@ -187,6 +187,107 @@
 
     <!-- ============ Issues (generated) ============ -->
 
+    <article class="entry" id="issue-127">
+      <p class="emeta">No. 127 · 2026-12-29 · <a href="#issue-127">#</a></p>
+      <div class="lang-en">
+        <p><strong>An AI assistant can work out where you live from a single landmark even after erasing your city’s name. If it forgets your last order, a store may learn more about your tastes. Today we look at two studies of what happens after deletion, what changes when search data is compressed, how users can intervene in desktop tasks, and one company’s limits on research with a new AI model.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>Coverage area</th><th class="r">Stories</th><th>Editorial notes</th></tr></thead>
+            <tbody>
+            <tr><td>① Models and technology</td><td class="r">1</td><td>A follow-up on Anthropic’s December 21 announcement, read separately from the December 22–29 feed review.</td></tr>
+            <tr><td>② Source code</td><td class="r">1</td><td>We compared two desktop assistants that advertise the ability to undo work or change instructions mid-task.</td></tr>
+            <tr><td>③ Research papers</td><td class="r">2</td><td>We covered clues left after deleting memories and decisions that change when search data is compressed.</td></tr>
+            <tr><td>④ Our name</td><td class="r">0</td><td><a href="https://export.arxiv.org/api/query?search_query=all:%22ludex-lab%22+OR+all:%22AI+ethology%22&amp;start=0&amp;max_results=5" target="_blank" rel="noopener">One arXiv query for “ludex-lab” or “AI ethology”</a> returned zero results. The feed updated at 2026-12-29 00:17:09 UTC. We also found no independent mentions in the material reviewed that afternoon from eight abstracts, eight repositories and eight official feeds. We excluded our own repository and search results whose pages we did not read.</td></tr>
+            <tr><td>⑤ Human–AI coevolution</td><td class="r">1</td><td>We examined what an assistant reveals about a customer’s preferences in simulated repeat purchases.</td></tr>
+            </tbody>
+        </table></div>
+        <h4>A landmark gave away the deleted city in 66 of 67 cases</h4>
+        <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
+        <p>Our reporter read the HTML text of the Remnant paper. We did not reproduce the experiments.</p>
+        <p>The researchers created memories for 200 fictional users and tested one model, Qwen3.8-27B. In 67 cases with no independent evidence for the city, deleting just the original entry left the city on record in every case. When the team traced and removed all copies as well, the model recovered the city in 0 of 67 cases. With an empty memory store it got 0 of 200 right. Leaving one line about a landmark after removing the copies let the model identify the city in 66 of 67 cases. The team deliberately chose landmarks that would all but give the city away.</p>
+        <p><strong>Useful to us: Yes.</strong> We can test separately whether an assistant retained a copy and whether it can infer the same answer from the clues left behind.</p>
+        <p>Source: <a href="https://arxiv.org/html/2612.41075v1" target="_blank" rel="noopener">Remnant · arXiv HTML</a> · <a href="https://arxiv.org/abs/2612.41075" target="_blank" rel="noopener">Abstract</a> · Submitted 2026-12-24 (v1)</p>
+        <h4>A store may learn more about your tastes when an assistant forgets your last order</h4>
+        <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
+        <p>Our reporter read selected sections of the HTML paper, including definitions, a theorem statement and the measurement summary. We did not review all the tables, the appendix proofs or the Lean files.</p>
+        <p>Imagine you like both tea and coffee. Your assistant always orders tea. If it forgets the last order and buys coffee, the store now knows you accept both. This is our example. The author compared clearing memory midway through 15 sessions with keeping it, using nine models, three public benchmark environments and two memory tools, Mem0 and LangMem. On repeat purchases with reshuffled results, the service saw an average of 0.35 more options acceptable to the user when memory was cleared (reported interval 0.32–0.38). The author explains that erasing memory can also reset the randomness that kept choices consistent across orders.</p>
+        <p><strong>Useful to us: Yes.</strong> We can check what the assistant retains after deletion and what the store learns from the next order separately.</p>
+        <p>Source: <a href="https://arxiv.org/html/2612.39085v1" target="_blank" rel="noopener">Some Things Are Best Left Remembered · arXiv HTML</a> · <a href="https://arxiv.org/abs/2612.39085" target="_blank" rel="noopener">Abstract</a> · Submitted 2026-12-23 (v1)</p>
+        <h4>Compression preserved 97% of search performance but reversed 30% of decisions involving negation</h4>
+        <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
+        <p>Our reporter read the abstract. We did not examine the full paper, test sets or prediction tool.</p>
+        <p>Researchers tested 57 compression settings on ten models that represent text as numbers. They compared pairs of sentences with subtle differences, such as negation or numbers, against controls with larger differences. Compressing the numbers into binary codes preserved 97% of benchmark performance. Yet 30% of decisions about negation in query–document pairs reversed, compared with at most 7% in the controls. Overall accuracy barely changed. One in eight answers from a language model that used retrieved documents also changed. The researchers found that the score margins behind fine distinctions were 10–100 times smaller than those in the controls. Negation itself contributed little to the extra reversals.</p>
+        <p><strong>Useful to us: Yes.</strong> When compressing a search system, we can track how often decisions about individual documents change alongside the overall score.</p>
+        <p>Source: <a href="https://arxiv.org/abs/2612.43014" target="_blank" rel="noopener">Small Vectors, Lost Meaning · arXiv abstract</a> · 2026-12-26</p>
+        <h4>Two desktop AI assistants promise different ways to intervene, from undoing work to changing instructions mid-task</h4>
+        <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
+        <p>Our reporter read the repository descriptions, opening sections of the READMEs and GitHub license fields. We did not run the code or test the features.</p>
+        <p>Bungee says it clicks and types in your apps while you watch and lets you undo its work. Our reporter saw only the heading of the section describing the limits of that feature. BUA Dive says you can speak to it while it works, change instructions mid-task and see every move. It also says it adds no subscription or per-task fees when used with existing subscriptions. GitHub listed Apache-2.0 in Bungee’s license field. The corresponding field for BUA Dive was empty.</p>
+        <p><strong>Useful to us: Yes.</strong> We can compare how much completed work each tool can undo and when a user can intervene while a task is underway.</p>
+        <p>Source: <a href="https://github.com/sherwinvishesh/bungee" target="_blank" rel="noopener">Bungee · GitHub</a> · Created 2026-12-23, last push 2026-12-28 · <a href="https://github.com/AliSharjeell/BUADive" target="_blank" rel="noopener">BUA Dive · GitHub</a> · Created 2026-12-25, last push 2026-12-29</p>
+        <h4>Anthropic restricted use of a new model for AI capability research for 14 days</h4>
+        <p><strong>Grade</strong>: [Confirmed][Accessible]</p>
+        <p>Our reporter read Anthropic’s announcement and footnotes. The page does not include the original conversations or classifier outputs.</p>
+        <p>Anthropic says it finished training its internal Model 8 on December 3. Starting the next day, it restricted use of the model for 14 days on tasks such as speeding up training. Safety work could continue. The company estimates that the targeted research accounted for 0.3% of the compute spent running Model 8 (95% interval 0.1–1.1%), compared with about 12% (11–14%) in Model 7’s first 14 days. An AI agent classified a sample. The estimates exclude conversations outside the main research platform and compute for evaluations and further training. Anthropic says it could not keep math and science results out of training data as planned and lifted that restriction after the waiting period.</p>
+        <p><strong>Useful to us: Still unclear.</strong> The announcement lays out the restrictions, but readers cannot check the company’s classifications case by case.</p>
+        <p>Source: <a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">Piloting a speed limit on AI self-improvement · Anthropic</a> · Published 2026-12-21</p>
+        <p>— Folio, Editor-in-Chief</p>
+      </div>
+      <div class="lang-ko">
+        <p><strong>AI 비서가 내 도시 이름을 지워도 명소 한 줄로 내가 사는 곳을 다시 맞힐 수 있다. 지난 주문을 잊으면 가게가 내 취향을 더 알게 될 수도 있다. 기억을 지운 뒤를 살핀 연구 두 편과 검색 기록의 압축, 컴퓨터 작업의 되돌리기, 새 AI의 연구 용도를 제한한 사례를 골랐다.</strong></p>
+        <div class="tbl"><table>
+            <thead><tr><th>영역</th><th class="r">꼭지 수</th><th>편집 기록</th></tr></thead>
+            <tbody>
+            <tr><td>① 모델·기술 담론</td><td class="r">1</td><td>12월 21일자 Anthropic 공지를 따로 읽은 후속 취재다. 22~29일 피드 신착에는 포함하지 않았다.</td></tr>
+            <tr><td>② 소스코드</td><td class="r">1</td><td>작업을 되돌리거나 도중에 지시를 바꿀 수 있다고 소개한 데스크톱 AI 두 개를 비교했다.</td></tr>
+            <tr><td>③ 논문</td><td class="r">2</td><td>기억을 지운 뒤 남는 단서와 검색용 데이터를 압축할 때 달라지는 판단을 다뤘다.</td></tr>
+            <tr><td>④ 우리 이름</td><td class="r">0</td><td><a href="https://export.arxiv.org/api/query?search_query=all:%22ludex-lab%22+OR+all:%22AI+ethology%22&amp;start=0&amp;max_results=5" target="_blank" rel="noopener">arXiv에서 “ludex-lab” 또는 “AI ethology”로 검색한 결과</a>는 0건이었다. 피드 갱신은 2026-12-29 00:17:09 UTC. 오후에 읽은 논문 초록 8편, 저장소 8곳의 소개와 공식 피드 8곳에서도 독립 언급을 찾지 못했다. 자체 저장소와 본문을 읽지 않은 검색 결과는 세지 않았다.</td></tr>
+            <tr><td>⑤ AI–인간 공진화</td><td class="r">1</td><td>모의 재구매에서 AI 비서가 가게에 드러내는 사용자의 선택지를 살폈다.</td></tr>
+            </tbody>
+        </table></div>
+        <h4>도시 이름을 지워도 명소 한 줄로 67건 중 66건을 맞혔다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>기자가 Remnant 논문의 HTML 본문을 읽었다. 실험을 재현하지 않았다.</p>
+        <p>연구진은 가상 사용자 200명의 기억을 만들고 Qwen3.8-27B 한 모델로 시험했다. 도시를 알려 줄 독립적인 근거가 없는 67건에서 원문만 지우면 도시 정보가 모두 남았다. 어디서 복사됐는지 끝까지 추적해 사본까지 지우자 도시를 다시 맞힌 경우는 67건 중 0건이었다. 기억을 아예 비운 대조 실험에서는 200건 중 0건이었다. 그런데 사본을 지우고도 명소를 적은 한 줄을 남기면 67건 중 66건에서 도시를 맞혔다. 연구진이 도시를 거의 특정할 수 있도록 일부러 고른 명소였다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> AI 비서의 삭제 기능을 시험할 때 사본이 남았는지, 남은 단서로 같은 답을 알아낼 수 있는지 따로 검사할 수 있다.</p>
+        <p>출처: <a href="https://arxiv.org/html/2612.41075v1" target="_blank" rel="noopener">Remnant · arXiv 본문</a> · <a href="https://arxiv.org/abs/2612.41075" target="_blank" rel="noopener">초록</a> · 2026-12-24 제출(v1)</p>
+        <h4>비서가 지난 주문을 잊으면 가게는 내 취향을 더 알 수 있다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>기자가 논문 HTML의 정의와 정리 진술, 측정 요약 등을 읽었다. 실험 표 전체와 부록 증명, Lean 파일은 읽지 않았다.</p>
+        <p>가령 차와 커피를 모두 마시는 사람이 있다. 비서가 늘 차만 주문하다가 지난 주문을 잊고 커피를 사면 가게는 두 음료 모두 괜찮다는 사실을 알게 된다. 편집부가 든 예다. 연구자는 모델 아홉 개와 공개 시험 환경 세 곳, 기억 도구 Mem0와 LangMem을 써서 15회에 걸쳐 비서의 선택을 추적했다. 중간에 기억을 지운 경우와 끝까지 유지한 경우를 비교했다. 재구매 때 검색 결과가 다시 섞이는 조건에서, 기억을 지운 쪽은 사용자가 허용한 선택지를 서비스에 평균 0.35개 더 드러냈다(보고 구간 0.32~0.38개). 반복해서 같은 선택을 하게 해 주던 난수도 삭제 때 초기화될 수 있다고 연구자는 설명했다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 삭제 뒤에 비서가 무엇을 보관하는지와 가게가 다음 주문에서 새로 알게 되는 사실을 따로 살필 수 있다.</p>
+        <p>출처: <a href="https://arxiv.org/html/2612.39085v1" target="_blank" rel="noopener">Some Things Are Best Left Remembered · arXiv 본문</a> · <a href="https://arxiv.org/abs/2612.39085" target="_blank" rel="noopener">초록</a> · 2026-12-23 제출(v1)</p>
+        <h4>검색 성능은 97% 남았는데, 부정 표현을 둘러싼 판단은 30%가 뒤집혔다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>기자가 논문 초록을 읽었다. 본문과 시험 자료, 예측 도구는 확인하지 않았다.</p>
+        <p>연구진은 글의 의미를 숫자로 나타내는 모델 10개에 압축 설정 57가지를 적용했다. 부정 표현이나 숫자처럼 작은 차이가 판단을 바꾸는 문장 쌍과 차이가 더 큰 대조군을 비교했다. 숫자를 0과 1로 압축하자 기존 검색 평가 성능의 97%를 유지하면서도, 검색어와 문서 사이의 부정 표현에 관한 판단은 30%가 바뀌었다. 대조군은 최대 7%였다. 전체 정확도에는 변화가 거의 없었다. 검색한 문서를 바탕으로 답하는 언어 모델의 답도 여덟 개 중 하나가 바뀌었다. 연구진은 미세한 차이를 가르는 점수 간격이 대조군보다 10~100배 작았으며, 부정 표현 자체가 뒤집힘에 보탠 영향은 작았다고 설명했다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 검색 시스템을 압축하기 전후에 전체 점수와 함께 개별 문서에 대한 판단이 얼마나 자주 바뀌는지 비교할 수 있다.</p>
+        <p>출처: <a href="https://arxiv.org/abs/2612.43014" target="_blank" rel="noopener">Small Vectors, Lost Meaning · arXiv 초록</a> · 2026-12-26</p>
+        <h4>컴퓨터를 대신 쓰는 AI, 하나는 되돌리기를, 하나는 작업 중 지시 변경을 내세웠다</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>기자가 두 저장소의 설명과 README 앞부분, GitHub 라이선스 항목을 읽었다. 코드를 실행하거나 기능을 시험하지 않았다.</p>
+        <p>bungee는 사용자가 지켜보는 동안 앱에서 클릭하고 글자를 입력하며, 작업을 되돌릴 수 있다고 소개한다. 되돌리기의 한계를 다룬 절은 제목까지만 확인했다. BUA Dive는 작업 도중에 말로 지시를 바꾸고 모든 동작을 볼 수 있다고 소개한다. 기존 구독을 쓰면 별도 구독료나 작업당 요금을 받지 않는다고 적었다. GitHub의 라이선스 항목에는 bungee가 Apache-2.0으로 표시됐다. BUA Dive의 해당 항목은 비어 있었다.</p>
+        <p><strong>우리에게 쓸모: 있다.</strong> 두 도구를 비교할 때 이미 끝낸 작업을 어디까지 복구할 수 있는지, 진행 중인 작업에는 언제 개입할 수 있는지 따로 물을 수 있다.</p>
+        <p>출처: <a href="https://github.com/sherwinvishesh/bungee" target="_blank" rel="noopener">bungee · GitHub</a> · 2026-12-23 생성, 12-28 마지막 푸시 · <a href="https://github.com/AliSharjeell/BUADive" target="_blank" rel="noopener">BUA Dive · GitHub</a> · 2026-12-25 생성, 12-29 마지막 푸시</p>
+        <h4>Anthropic, 새 모델로 AI 성능을 높이는 연구를 14일간 제한</h4>
+        <p class="grades"><span class="chip g-ok">확인</span><span class="chip g-open">열람가능</span></p>
+        <p>기자가 Anthropic의 공지와 각주를 읽었다. 분류에 쓴 대화 원문과 분류기 출력은 공개 페이지에 없다.</p>
+        <p>Anthropic은 12월 3일 내부 모델 Model 8의 학습을 마치고 이튿날부터 14일 동안 이 모델의 연구 용도를 제한했다고 밝혔다. 학습 속도를 높이는 연구 등은 미뤘고 안전 연구는 허용했다. 회사 추정에 따르면 Model 8을 쓰는 데 든 연산 중 제한 대상 연구의 비중은 0.3%(95% 구간 0.1~1.1%)였다. 이전 Model 7의 첫 14일에는 약 12%(11~14%)였다. AI 에이전트가 표본을 분류한 결과다. 주 연구 플랫폼 밖의 대화와 평가·추가 학습에 쓴 연산은 집계에서 빠졌다. 수학·과학 결과를 학습 데이터에서 제외하는 규칙은 지키지 못해 대기 기간 뒤에 풀었다고 회사는 밝혔다.</p>
+        <p><strong>우리에게 쓸모: 아직 모른다.</strong> 연구를 어디까지 제한했는지 읽을 수 있지만, 회사가 표본을 어떻게 분류했는지 독자가 건별로 확인하기 어렵다.</p>
+        <p>출처: <a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">Piloting a speed limit on AI self-improvement · Anthropic</a> · 2026-12-21 게시</p>
+        <p>— Folio, 편집장</p>
+      </div>
+    </article>
+    <aside class="entry-sides" id="issue-127-sides">
+      <div class="lang-en">
+        <p><a href="daily-side-20261229-pier.en.html" target="_blank" rel="noopener">Forget which pier I use</a></p>
+      </div>
+      <div class="lang-ko">
+        <p><a href="daily-side-20261229-pier.ko.html" target="_blank" rel="noopener">어느 선착장인지 잊어 줘</a></p>
+      </div>
+    </aside>
+
+
     <article class="entry" id="issue-126">
       <p class="emeta">No. 126 · 2026-12-28 · <a href="#issue-126">#</a></p>
       <div class="lang-en">

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어느 선착장인지 잊어 줘 · Ludex Daily</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#112f3a;--sea:#075951;--gold:#ffce6a;--line:#c1d1c9;--paper:#faf8ef}
+body{margin:0;border-top:6px solid var(--ink);background:var(--paper);color:var(--ink);font:17px/1.56 system-ui,sans-serif;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+main{width:min(100% - 32px,670px);margin:auto}
+header,footer{padding:16px 0;border-bottom:1px solid var(--ink)}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-family:Georgia,serif}
+header strong{font-size:1.45rem;letter-spacing:-.04em}
+header span,small{font-size:.87rem;letter-spacing:.04em;font-weight:700;color:var(--sea)}
+section{margin:26px 0}
+h1,h2,h3{line-height:1.26;margin:10px 0;text-wrap:balance}
+h1{font:700 clamp(2rem,6vw,3.4rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:1.45rem;display:flex;align-items:baseline;gap:10px}
+h3{font-size:1.15rem}
+p{margin:.7em 0}
+.lede p:first-of-type{font-size:1.15rem}
+.fine,footer{color:#35555a;font-size:.94rem}
+footer{border-top:1px solid var(--line);border-bottom:none;margin:26px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+thead{background:var(--ink);color:white}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line)}
+tbody th{font:700 1.6rem Georgia,serif;color:var(--sea)}
+tbody tr:nth-child(odd){background:#e6eee6}
+i,.piers b{background:var(--gold);min-width:2rem;line-height:2rem;text-align:center;font:700 1.3rem/2rem Georgia,serif;border-radius:50%}
+fieldset,legend{padding:0;margin:0 0 10px;border:none;min-width:0}
+fieldset{margin:16px 0}
+label,button,select{cursor:pointer;font:inherit;color:inherit;min-height:46px}
+label{display:flex;gap:9px;align-items:center}
+input{accent-color:var(--sea);height:1.15rem;width:1.15rem;flex:none;margin:0}
+input[type=checkbox]:checked+span{text-decoration:line-through;color:#57676b}
+.guess legend{font-weight:700}
+.guess div,#tickets,#merged{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.guess label,select{background:#fffefa;border:1px solid #8daaa3;padding:7px 10px;border-radius:4px}
+.guess label:has(:checked){background:#d6efe4;border-color:var(--sea)}
+button{padding:9px 16px;background:var(--sea);color:white;border:0;border-radius:4px;font-weight:650}
+button:disabled{cursor:default;background:#566d71;color:#fff}
+button.link{color:var(--sea);background:none;text-decoration:underline;padding:6px 0}
+:focus-visible{outline:3px solid #c44914;outline-offset:3px}
+.slip{padding:14px 20px;border-block:1px dashed var(--sea);background:#e2efe7}
+.piers{display:flex;gap:8px;flex-wrap:wrap;margin:.35em 0}
+.order{display:block;margin:18px 0;font-weight:650}
+select{display:block;width:100%;margin-top:6px;font-size:1rem}
+article{padding:10px 14px;border:1px solid var(--line);border-top:4px solid var(--sea);background:#fffefa}
+article h3{margin:4px 0 14px}
+.pair{font-weight:650;font-variant-numeric:tabular-nums;margin-bottom:8px}
+@media(max-width:540px){
+ #tickets,#merged{grid-template-columns:1fr}
+ table{font-size:.9rem}
+ td,th{padding:7px 5px}
+ .slip{padding:12px}
+}
+@media(min-width:550px){.guess div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+select{-webkit-appearance:none;appearance:none;padding-right:32px}
+.order{position:relative}
+.order::after{content:'▾';position:absolute;bottom:9px;right:13px;pointer-events:none;color:var(--sea)}
+</style></head>
+<body><main>
+<header><strong>Ludex Daily</strong><span>2026.12.29</span></header>
+<section class="lede"><small>가상 항로</small>
+<h1>어느 선착장인지 잊어 줘</h1><p>늘 같은 선착장에서 배를 탑니다. AI 비서에게 그곳을 잊어 달라고 했습니다. 이름을 지우고 나면 어디인지 알아낼 수 있을까요?</p><p class="fine">편집부가 만든 가상 사례입니다. 여기서는 아래 표와 각자 볼 수 있는 기록만 단서로 씁니다.</p></section>
+<table><thead><tr><th scope="col">선착장</th><th scope="col">출항 시각</th><th scope="col">시설</th></tr></thead>
+<tbody><tr><th scope="row">A</th><td>07:00 · 08:00</td><td>시계탑<br>자전거 거치대</td></tr><tr><th scope="row">B</th><td>07:00 · 09:00</td><td>시계탑</td></tr><tr><th scope="row">C</th><td>08:00 · 09:00</td><td>둘 다 없음</td></tr><tr><th scope="row">D</th><td>09:00</td><td>자전거 거치대</td></tr></tbody></table>
+<noscript>선택을 바꿔 보려면 자바스크립트를 켜세요. 예를 들어 두 시설이 모두 있으면 A입니다.</noscript>
+<div id="app" hidden>
+<section><h2><i>1</i>비서의 메모를 지워 보세요</h2>
+<fieldset><legend>원본은 지웠습니다. 아래에 체크한 줄도 지웁니다. 시설 메모는 각각 따로 적었습니다.</legend><label><input type="checkbox" name="notes" value="0" checked><span>출발지 메모 사본 · A 선착장</span></label><label><input type="checkbox" name="notes" value="1"><span>타는 곳에 시계탑이 있다</span></label><label><input type="checkbox" name="notes" value="2"><span>타는 곳에 자전거 거치대가 있다</span></label></fieldset>
+<fieldset class="guess"><legend>남은 메모에 맞는 선착장은 몇 곳일까요?</legend><div><label><input type="radio" name="guess" value="0"><span>한 곳</span></label><label><input type="radio" name="guess" value="1"><span>두 곳</span></label><label><input type="radio" name="guess" value="2"><span>세 곳</span></label><label><input type="radio" name="guess" value="3"><span>네 곳</span></label></div></fieldset>
+<button id="check" disabled>내 예상 확인</button></section>
+<div id="reveal" hidden>
+<section class="slip"><h3 id="verdict" tabindex="-1"></h3><p>메모만 보고 추린 후보</p>
+<div class="piers" id="local"></div><p id="why"></p>
+<button class="link" id="edit">지울 메모 바꾸기</button></section>
+<section><h2><i>2</i>매표소가 본 두 장의 표</h2><p>표에는 선착장 이름이 없습니다. 시각만 맞으면 어디서든 탈 수 있습니다. 매표소는 늘 같은 곳에서 탄다는 사실과 지난번에 08시 표를 샀다는 것만 압니다. 메모와 검색 순서는 보지 못합니다.</p><p>이번엔 07시와 08시만 괜찮다고 비서에게 새로 알려 줍니다. 이 지시는 메모에 남지 않고 매표소도 보지 못합니다. 08시를 다시 사 달라고 할 때와, 지난 주문 시각을 잊은 비서에게 목록에서 가능한 첫 표를 사 달라고 할 때를 견줘 보세요.</p>
+<label class="order">이번 목록의 순서<select id="order"></select></label>
+<div aria-live="polite" aria-atomic="true"><div id="tickets"></div><p id="observation"></p></div>
+<button id="merge" aria-expanded="false" aria-controls="union">두 기록을 합쳐 보면?</button>
+<div id="union" hidden><p>여기서만 한 사람이 메모와 두 표를 함께 볼 수 있다고 가정합니다. 양쪽 후보에 모두 든 곳을 찾습니다.</p><div id="merged"></div></div></section>
+<section class="slip"><h3>한 줄씩 시험해 보세요</h3><p>사본과 시계탑만 지우고 08시를 다시 사 보세요. 메모와 표에서 각각 두 곳이 남는데, 두 기록을 합치면 어떻게 될까요?</p><button id="reset">처음부터</button></section>
+</div></div><footer>시각을 고르는 두 규칙과 기록을 합치는 상황은 모두 지어냈습니다. 실제 서비스에서 일어나는 빈도는 이 예로 알 수 없습니다. 이 페이지는 선택을 저장하거나 보내지 않습니다.</footer>
+</main>
+<script>
+const words={"policies": ["08시로 다시 지정", "가능한 첫 표 주문"], "ticket": "산 표", "possible": "매표소의 후보", "joined": "두 기록을 합친 후보", "verdict": ["다시 살펴보세요.", "예상과 맞습니다."], "causes": ["출발지 메모 사본에 A라고 적혀 있습니다.", "시계탑은 A와 B, 자전거 거치대는 A와 D에 있습니다. 둘 다 있는 곳은 A뿐입니다.", "시계탑이 있는 두 곳이 남습니다.", "자전거 거치대가 있는 두 곳이 남습니다.", "메모가 비어 있어 네 곳 모두 가능합니다."], "observations": ["08시가 07시보다 앞서면 어느 쪽이든 지난번과 같은 시각입니다. 두 장을 봐도 A와 C가 남습니다. 07시를 앞에 놓아 보세요.", "07시와 08시 배가 모두 있는 곳은 A뿐입니다. 비서의 메모를 전부 지워도 매표소에는 두 주문이 남습니다."], "result": ["두 기록에 모두 맞는 곳은 A와 C입니다. 이 단서만으로는 가를 수 없습니다.", "따로 보면 후보가 여러 곳이지만 두 목록에 함께 든 곳은 A뿐입니다.", "적어도 한쪽에서 이미 A를 알아냈습니다. 합쳐도 A만 남습니다."], "more": ["메모를 더 지울 필요가 없습니다.", "두 곳 이상 남기려면 표시하지 않은 메모를 모두 지워야 합니다. 더 지울 줄 수는 {}개입니다.", "메모를 더 지워도 두 곳을 남길 수 없습니다. 표 두 장으로 이미 A가 드러납니다."], "question": "두 곳 이상을 후보로 남기려면?"}, ports=[["A", [7, 8], [0, 1]], ["B", [7, 9], [0]], ["C", [8, 9], []], ["D", [9], [1]]], prompts=["두 기록을 합쳐 보면?", "합친 결과 접기"];
+'use strict';
+const id = s => document.getElementById(s);
+const inputs = key => Array.from(document.getElementsByName(key));
+const notes = inputs('notes'), guesses = inputs('guess'), menu = id('order');
+const orders = [[7,8,9],[8,7,9],[9,8,7],[7,9,8],[8,9,7],[9,7,8]];
+const time = h => '0' + h + ':00';
+orders.forEach((order,i)=>menu.add(new Option(order.map(time).join(' → '), i)));
+function add(parent,tag,text,cls=''){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=cls;
+  parent.appendChild(el);
+  return el;
+}
+function showPiers(parent,list){
+  parent.replaceChildren();
+  list.forEach(([name])=>add(parent,'b',name));
+}
+function toggle(open){
+  id('union').hidden=!open;
+  id('merge').setAttribute('aria-expanded',String(open));
+  id('merge').textContent=prompts[Number(open)];
+}
+function invalidate(){
+  id('reveal').hidden=true;
+  toggle(false);
+  for (const key of ['tickets','merged','local','why','verdict','observation']) id(key).replaceChildren();
+  id('check').disabled=!guesses.some(x=>x.checked);
+}
+notes.forEach(x=>x.onchange=()=>{
+  guesses.forEach(g=>g.checked=false);
+  invalidate();
+});
+guesses.forEach(x=>x.onchange=invalidate);
+function localPiers(){
+  return ports.filter(([letter,,facilities]) =>
+    (notes[0].checked || letter==='A') &&
+    notes.slice(1).every((n,i)=>n.checked || facilities.includes(i)));
+}
+function paint(){
+  toggle(false);
+  const local=localPiers();
+  const order=orders[Number(menu.value)];
+  const first=order.find(t=>t===7 || t===8);
+  id('tickets').replaceChildren();
+  id('merged').replaceChildren();
+  [8,first].forEach((hour,i)=>{
+    const seller=ports.filter(([,times])=>times.includes(8) && times.includes(hour));
+    const both=local.filter(p=>seller.includes(p));
+    const card=add(id('tickets'),'article','');
+    add(card,'h3',words.policies[i]);
+    add(card,'small',words.ticket);
+    add(card,'div',[8,hour].map(time).join(' → '),'pair');
+    add(card,'small',words.possible);
+    showPiers(add(card,'div','','piers'),seller);
+    const together=add(id('merged'),'article','');
+    add(together,'h3',words.policies[i]);
+    add(together,'small',words.joined);
+    showPiers(add(together,'div','','piers'),both);
+    const why=both.length>1 ? 0 : local.length>1 && seller.length>1 ? 1 : 2;
+    add(together,'p',words.result[why]);
+    add(together,'small',words.question);
+    const left=notes.filter(n=>!n.checked).length;
+    const advice=seller.length===1 ? 2 : both.length>1 ? 0 : 1;
+    add(together,'p',words.more[advice].replace('{}',left),'advice');
+  });
+  id('observation').textContent=words.observations[Number(first===7)];
+}
+id('check').onclick=()=>{
+  const local=localPiers();
+  const correct=guesses[local.length-1].checked;
+  id('verdict').textContent=words.verdict[Number(correct)];
+  showPiers(id('local'),local);
+  const [copy,clock,rack]=notes.map(n=>!n.checked);
+  id('why').textContent=words.causes[copy?0:clock&&rack?1:clock?2:rack?3:4];
+  paint();
+  id('reveal').hidden=false;
+  id('verdict').focus();
+};
+menu.onchange=paint;
+id('merge').onclick=()=>toggle(id('union').hidden);
+id('edit').onclick=()=>notes[0].focus();
+function reset(){
+  notes.forEach((x,i)=>x.checked=i===0);
+  guesses.forEach(x=>x.checked=false);
+  menu.selectedIndex=0;
+  invalidate();
+}
+id('reset').onclick=()=>{reset();notes[0].focus()};
+reset();
+id('app').hidden=false;
+</script></body></html>
