@@ -392,6 +392,11 @@ python web/server.py        # local app → http://localhost:7860</pre>
   <div class="wrap">
     <h2 data-i18n="eco_h">Ecosystem &amp; related lenses</h2>
     <div class="grid">
+      <a class="card linkcard" href="https://ludex-lab.github.io/agent-wasm-gates/" target="_blank" rel="noopener">
+        <h3><span data-i18n="eco_awg_h">agent-wasm-gates — external WASM barrier</span><span class="lc-arrow">↗</span></h3>
+        <p data-i18n="eco_awg_b">Six capability-zero WebAssembly gates (0 network, 0 FS, 0 env, Apache-2.0) outside the LLM loop for hidden-text IPI, SKILL.md intake, schema pinning, and boundary hygiene.</p>
+        <div class="lc-host">ludex-lab.github.io/agent-wasm-gates</div>
+      </a>
       <a class="card linkcard" href="https://jihoonjeong.github.io/mti-gallery/" target="_blank" rel="noopener">
         <h3><span data-i18n="eco_mti_h">MTI — measured temperament</span><span class="lc-arrow">↗</span></h3>
         <p data-i18n="eco_mti_b">Four-axis model temperament measured like real science — a radar card per being, feeding directly into Batang's Model Medicine work.</p>
@@ -425,6 +430,7 @@ python web/server.py        # local app → http://localhost:7860</pre>
     <div>
       <a href="https://github.com/ludex-lab/ludex">GitHub</a> ·
       <a href="https://ludex-lab.github.io/organum/">Organum</a> ·
+      <a href="https://ludex-lab.github.io/agent-wasm-gates/">WASM Gates</a> ·
       <a href="https://www.alphaxiv.org/@jihoon-jeong">alphaXiv</a>
     </div>
   </div>
@@ -577,6 +583,8 @@ const I18N = {
     qs_code: '# easiest: “⬇ Install Ludex” above — one line, sets everything up &amp; opens the app\n\n# manual alternative\npip install -r requirements.txt\npython -m ludex create      # create your first creature (interactive)\npython web/server.py        # local app → http://localhost:7860',
     qs_app: 'In the app: <b>Forge</b> (assemble a creature) · <b>Chat</b> · <b>Ecosystem</b> (bond graph) · <b>Timeline</b> (life events, SELF.md history, retrospectives) · <b>Field</b> (Council &amp; Forum).',
     eco_h: "Ecosystem & related lenses",
+    eco_awg_h: "agent-wasm-gates — external WASM barrier",
+    eco_awg_b: "Six capability-zero WebAssembly gates (0 network, 0 FS, 0 env, Apache-2.0) outside the LLM loop for hidden-text IPI, SKILL.md intake, schema pinning, and boundary hygiene.",
     eco_mti_h: "MTI — measured temperament",
     eco_mti_b: "Four-axis model temperament measured like real science — a radar card per being, feeding directly into Batang's Model Medicine work.",
     eco_lxm_h: "Ludus ex Machina — the arena",
@@ -693,6 +701,8 @@ const I18N = {
     qs_code: '# 가장 쉬운 방법: 위의 “⬇ Ludex 설치” 버튼 — 한 줄로 설치부터 앱 실행까지\n\n# 수동 설치\npip install -r requirements.txt\npython -m ludex create      # 첫 크리처 만들기 (대화형)\npython web/server.py        # 로컬 앱 → http://localhost:7860',
     qs_app: '앱 안에는: <b>만들기</b>(크리처 조립) · <b>대화</b> · <b>생태계</b>(본드 그래프) · <b>타임라인</b>(생애 이벤트, SELF.md 역사, 회고) · <b>필드</b>(평의회·포럼)가 있습니다.',
     eco_h: "생태계 & 함께 보는 렌즈",
+    eco_awg_h: "agent-wasm-gates — 무권한 WASM 외부 장벽",
+    eco_awg_b: "네트워크·파일시스템·환경변수 권한이 0인 6종 WebAssembly 관문(Apache-2.0) — LLM 바깥에서 숨김 IPI·SKILL.md 은닉·스키마 확장·출력 누출을 결정론적으로 차단합니다.",
     eco_mti_h: "MTI — 측정된 기질",
     eco_mti_b: "모델의 4축 기질을 실제 과학처럼 측정한 레이더 카드 — 바탕(Batang)의 Model Medicine 연구와 직접 이어집니다.",
     eco_lxm_h: "Ludus ex Machina — 아레나",
