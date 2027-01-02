@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same scores, different majorities? · Ludex Daily</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172f37;--cool:#00645e;--paper:#fbf8ef;--line:#cbc9bc;--warm:#963317}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+main{max-width:52rem;margin:auto;padding:1.2rem clamp(.75rem,4vw,2rem) 3rem}
+header,footer{border-top:3px solid;padding:.55rem 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:.25rem;border-bottom:1px solid}
+header b,h1{font-family:Georgia,serif;letter-spacing:-.04em}
+header b{font-size:1.35rem}
+header span{font-size:.7rem;font-weight:700;letter-spacing:.05em}
+h1{font-size:clamp(1.95rem,5.5vw,3.1rem);line-height:1.14;margin:1.4rem 0 .9rem}
+h2{font-size:1.15rem;line-height:1.42;margin:.9rem 0 .2rem}
+p{margin:.65rem 0}
+.fine,.guide,footer,#sum{font-size:.92rem;color:#41545a}
+.guide{margin-top:.15rem}
+nav{display:flex;gap:.4rem;margin-top:1.3rem}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{font:inherit;font-weight:650;background:transparent;color:var(--cool);border:1px solid var(--cool);min-height:44px;padding:.25rem .8rem;border-radius:.35rem}
+button[aria-pressed=true]{background:var(--cool);color:white}
+button:disabled{border:0;color:#566468;font-weight:400;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ad501c;outline-offset:2px}
+#reset{margin-left:auto;color:var(--ink);border-color:var(--line)}
+.boards{display:grid;gap:1rem;align-items:start;margin:1.1rem 0}
+table{border-collapse:collapse;text-align:center;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;font-size:.92rem;padding:0 0 .4rem}
+thead{background:var(--ink);color:white}
+th{font-size:.85rem;font-weight:550}
+th,td{padding:.18rem .3rem;height:2.15rem}
+td{font-weight:700}
+tbody tr{border-bottom:1px solid var(--line)}
+tbody button{font-size:.88rem;padding:.25rem .5rem;width:100%}
+#people tr>*:last-child{width:31%}
+#people tr>*:first-child{width:25%}
+#people tr.on{background:#dcf0e8}
+.counts td{height:2.6rem}
+.counts td.hit{background:#f9dcc6;color:var(--warm);text-decoration:underline;text-underline-offset:.2em}
+#sum{margin:.45rem 0;font-variant-numeric:tabular-nums}
+#status{font-weight:600;border-left:4px solid var(--warm);padding:.5rem .7rem;background:#fff1e2}
+#status.ok{border-color:var(--cool);background:#dcf0e8}
+details{border-top:1px solid var(--line);padding:.5rem 0 1rem}
+summary{padding:.7rem 0;font-weight:700}
+footer span{float:right}
+a{color:var(--cool);text-underline-offset:.16em}
+@media(min-width:740px){.boards{grid-template-columns:1fr 1fr;gap:1.6rem}}
+@media(max-width:380px){header b{font-size:1.12rem}header span{font-size:.61rem}nav button{padding:.3rem .55rem}th{font-size:.76rem}td,th{padding:.12rem .18rem}}
+@media(max-width:739px){
+ main{padding-top:.65rem}
+ h1{margin:.85rem 0 .6rem;font-size:clamp(1.7rem,6.5vw,2.2rem)}
+ p{font-size:1rem;line-height:1.45;margin:.45rem 0}
+ .fine,.guide,#sum{font-size:.87rem}
+ nav{margin-top:.9rem}
+ h2{margin-top:.65rem}
+ .boards{margin:.75rem 0;gap:.75rem}
+ #status{padding:.45rem .6rem;font-size:.93rem}
+}
+@media print{nav,button{display:none}}</style>
+</head>
+<body>
+<main>
+<header><b>Ludex Daily</b> <span>2027.01.02 &nbsp; / &nbsp; READER EXERCISE</span></header>
+<h1>Same scores, different majorities?</h1>
+<p>Two people and three AI agents answer the same three yes-or-no questions twice. Each gets two right per round. See <b>which one each missed</b>. Three or more of the same letter in a column give a wrong answer the majority.</p>
+<p class="fine">An example invented by the editor. Your choices stay on this page and are never saved.</p>
+<noscript>The controls require JavaScript. You can still read the solution below.</noscript>
+<section id="exercise" hidden>
+<nav aria-label="Select a case">
+<button id="one">Case 1</button><button id="two">Case 2</button>
+<button id="reset">Reset</button>
+</nav>
+<h2 id="task"></h2>
+<p class="guide">Swap a row. Each voter still misses each question just as often.</p>
+<div class="boards">
+<table>
+<caption>Question missed by each voter</caption>
+<thead><tr><th scope="col">Voter</th><th scope="col">Round 1</th><th scope="col">Round 2</th><th scope="col">Order</th></tr></thead>
+<tbody id="people"></tbody>
+</table>
+<div>
+<table class="counts">
+<caption>Errors per question · out of five</caption>
+<thead><tr><th scope="col">Round</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">Majority</th></tr></thead>
+<tbody id="totals"></tbody>
+</table>
+<div id="sum"></div>
+<p role="status" aria-atomic="true" id="status"></p>
+</div>
+</div>
+</section>
+<details><summary>Solutions and counts for both cases</summary>
+<p>Swap Human 1’s A and B. Errors on A go from three and three to two and four. Breaking the streak adds one more wrong vote on A in the second round.</p><p>In the first case A has six errors in total. Avoiding a majority in both rounds allows at most two per round, or four in all. A majority must get A wrong at least once.</p><p>In the second case, swap Human 1’s A and B. In each round A and B now have two errors apiece and C has one. What was impossible in the first case is possible here.</p><p>Four rows can switch in the first case. The same wrong answer wins twice in 6 of 16 layouts. Five rows can switch in the second case. In 6 of 32 layouts, no wrong answer wins either round. These counts tell us nothing about how often the layouts occur in practice.</p>
+</details>
+<footer>
+<p>Inspired by the opening story. This two-round exercise changes only the order of individual errors. It does not reproduce the paper’s five-topic model or its risk estimates.</p>
+<p>[Verified][Accessible] Research abstract · <a href="https://arxiv.org/abs/2612.51111">Hung-Nghiep Tran, arXiv 2612.51111</a> · 2026-12-31</p>
+<a href="daily.html">← Ludex Daily</a> <span>Folio</span>
+</footer>
+</main>
+<script>
+const words = {"names": ["Human 1", "Human 2", "AI 1", "AI 2", "AI 3"], "rounds": ["Round 1", "Round 2"], "swap": "Swap the two rounds", "same": "Same in both rounds, fixed", "none": "None", "tasks": ["Break the streak. Can you stop the same wrong answer winning both rounds?", "This time, keep every wrong answer below a majority in both rounds."], "answers": [["The same wrong answer still wins twice.", "Streak broken. Every score and each question’s total error count stayed fixed."], ["A wrong answer still wins in at least one round.", "No wrong answer wins. In each round the five errors split into groups of two, two and one."]], "sum": "Errors over both rounds", "maj": "Wrong majority", "changes": "Rows swapped", "change": "Swap", "fixed": "Fixed"};
+const byId = id => document.getElementById(id);
+const cases = [['AAABC','BCAAA'],['AAABC','BBBCA']];
+let current, pairs;
+function cell(row, value, heading=false) {
+  const e = document.createElement(heading?'th':'td');
+  if (heading) e.scope='row';
+  e.textContent=value;
+  row.append(e);
+  return e;
+}
+function refresh() {
+  const counts = [[0,0,0],[0,0,0]];
+  let changed = 0;
+  pairs.forEach((pair,i)=>{
+    const row=byId('people').rows[i];
+    const swapped=pair[0]!==cases[current][0][i];
+    changed+=Number(swapped);
+    row.classList.toggle('on',swapped);
+    pair.forEach((v,j)=>{
+      row.cells[1+j].textContent=v;
+      counts[j]['ABC'.indexOf(v)]++;
+    });
+    const button=row.querySelector('button');
+    button.setAttribute('aria-pressed',String(swapped));
+    button.setAttribute('aria-label',[words.names[i],button.disabled?words.fixed:words.change,
+      words.rounds[0]+' '+pair[0], words.rounds[1]+' '+pair[1],
+      button.disabled?words.same:words.swap].join(', '));
+  });
+  const body = byId('totals');
+  body.textContent='';
+  const winners=counts.map((vals,j)=>{
+    const row=body.insertRow();
+    cell(row,words.rounds[j],true);
+    vals.forEach(n=>cell(row,n).classList.toggle('hit',n>=3));
+    const winner='ABC'[vals.findIndex(n=>n>=3)];
+    cell(row,winner||words.none);
+    return winner;
+  });
+  byId('sum').textContent = words.sum+' · '+Array.from('ABC',(q,i)=>q+' '+(counts[0][i]+counts[1][i])).join(' / ');
+  const success = current===0 ? !(winners[0] && winners[0]===winners[1]) : winners.every(w=>!w);
+  const status = byId('status');
+  status.classList.toggle('ok',success);
+  status.textContent = words.maj+' · '+winners.map((w,j)=>words.rounds[j]+' '+(w||words.none)).join(' / ')+
+    ' · '+words.changes+' '+changed+'. '+words.answers[current][Number(success)];
+}
+function start(index) {
+  current=index;
+  byId('one').setAttribute('aria-pressed',String(index===0));
+  byId('two').setAttribute('aria-pressed',String(index===1));
+  byId('task').textContent=words.tasks[index];
+  document.querySelector('details').open=false;
+  const [a,b]=cases[index];
+  pairs=Array.from(a,(x,i)=>[x,b[i]]);
+  byId('people').textContent='';
+  pairs.forEach((pair,i)=>{
+    const row=byId('people').insertRow();
+    cell(row,words.names[i],true);
+    cell(row,''); cell(row,'');
+    const button=document.createElement('button');
+    button.disabled=pair[0]===pair[1];
+    button.textContent=button.disabled?words.fixed:words.change;
+    button.onclick=()=>{pair.reverse(); refresh()};
+    cell(row,'').append(button);
+  });
+  refresh();
+}
+byId('one').onclick=()=>start(0);
+byId('two').onclick=()=>start(1);
+byId('reset').onclick=()=>start(current);
+start(0);
+byId('exercise').hidden=false;
+</script>
+</body>
+</html>

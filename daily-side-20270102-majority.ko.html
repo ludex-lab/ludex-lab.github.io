@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성적표는 그대로, 다수는 바뀔까? · Ludex Daily</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172f37;--cool:#00645e;--paper:#fbf8ef;--line:#cbc9bc;--warm:#963317}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+main{max-width:52rem;margin:auto;padding:1.2rem clamp(.75rem,4vw,2rem) 3rem}
+header,footer{border-top:3px solid;padding:.55rem 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:.25rem;border-bottom:1px solid}
+header b,h1{font-family:Georgia,serif;letter-spacing:-.04em}
+header b{font-size:1.35rem}
+header span{font-size:.7rem;font-weight:700;letter-spacing:.05em}
+h1{font-size:clamp(1.95rem,5.5vw,3.1rem);line-height:1.14;margin:1.4rem 0 .9rem}
+h2{font-size:1.15rem;line-height:1.42;margin:.9rem 0 .2rem}
+p{margin:.65rem 0}
+.fine,.guide,footer,#sum{font-size:.92rem;color:#41545a}
+.guide{margin-top:.15rem}
+nav{display:flex;gap:.4rem;margin-top:1.3rem}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{font:inherit;font-weight:650;background:transparent;color:var(--cool);border:1px solid var(--cool);min-height:44px;padding:.25rem .8rem;border-radius:.35rem}
+button[aria-pressed=true]{background:var(--cool);color:white}
+button:disabled{border:0;color:#566468;font-weight:400;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ad501c;outline-offset:2px}
+#reset{margin-left:auto;color:var(--ink);border-color:var(--line)}
+.boards{display:grid;gap:1rem;align-items:start;margin:1.1rem 0}
+table{border-collapse:collapse;text-align:center;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;font-size:.92rem;padding:0 0 .4rem}
+thead{background:var(--ink);color:white}
+th{font-size:.85rem;font-weight:550}
+th,td{padding:.18rem .3rem;height:2.15rem}
+td{font-weight:700}
+tbody tr{border-bottom:1px solid var(--line)}
+tbody button{font-size:.88rem;padding:.25rem .5rem;width:100%}
+#people tr>*:last-child{width:31%}
+#people tr>*:first-child{width:25%}
+#people tr.on{background:#dcf0e8}
+.counts td{height:2.6rem}
+.counts td.hit{background:#f9dcc6;color:var(--warm);text-decoration:underline;text-underline-offset:.2em}
+#sum{margin:.45rem 0;font-variant-numeric:tabular-nums}
+#status{font-weight:600;border-left:4px solid var(--warm);padding:.5rem .7rem;background:#fff1e2}
+#status.ok{border-color:var(--cool);background:#dcf0e8}
+details{border-top:1px solid var(--line);padding:.5rem 0 1rem}
+summary{padding:.7rem 0;font-weight:700}
+footer span{float:right}
+a{color:var(--cool);text-underline-offset:.16em}
+@media(min-width:740px){.boards{grid-template-columns:1fr 1fr;gap:1.6rem}}
+@media(max-width:380px){header b{font-size:1.12rem}header span{font-size:.61rem}nav button{padding:.3rem .55rem}th{font-size:.76rem}td,th{padding:.12rem .18rem}}
+@media(max-width:739px){
+ main{padding-top:.65rem}
+ h1{margin:.85rem 0 .6rem;font-size:clamp(1.7rem,6.5vw,2.2rem)}
+ p{font-size:1rem;line-height:1.45;margin:.45rem 0}
+ .fine,.guide,#sum{font-size:.87rem}
+ nav{margin-top:.9rem}
+ h2{margin-top:.65rem}
+ .boards{margin:.75rem 0;gap:.75rem}
+ #status{padding:.45rem .6rem;font-size:.93rem}
+}
+@media print{nav,button{display:none}}</style>
+</head>
+<body>
+<main>
+<header><b>Ludex Daily</b> <span>2027.01.02 &nbsp; / &nbsp; 독자 별지</span></header>
+<h1>성적표는 그대로, 다수는 바뀔까?</h1>
+<p>사람 둘과 AI 셋이 같은 세 문제에 두 번씩 예 또는 아니요로 답합니다. 모두 매번 둘을 맞힙니다. 표에는 각자 <b>틀린 문제</b>만 보입니다. 한 열에 같은 글자가 세 개 이상이면 오답이 과반입니다.</p>
+<p class="fine">편집자가 지은 예제입니다. 답을 저장하거나 보내지 않습니다.</p>
+<noscript>조작에는 자바스크립트가 필요합니다. 아래 풀이를 읽을 수 있습니다.</noscript>
+<section id="exercise" hidden>
+<nav aria-label="예제 선택">
+<button id="one">첫 판</button><button id="two">둘째 판</button>
+<button id="reset">이 판 초기화</button>
+</nav>
+<h2 id="task"></h2>
+<p class="guide">한 줄의 두 글자를 맞바꾸세요. 각자 틀린 문제와 횟수는 그대로입니다.</p>
+<div class="boards">
+<table>
+<caption>각자 틀린 문제</caption>
+<thead><tr><th scope="col">참가자</th><th scope="col">1회</th><th scope="col">2회</th><th scope="col">순서</th></tr></thead>
+<tbody id="people"></tbody>
+</table>
+<div>
+<table class="counts">
+<caption>문제별 오답 수 · 총 5표</caption>
+<thead><tr><th scope="col">회차</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">오답 과반</th></tr></thead>
+<tbody id="totals"></tbody>
+</table>
+<div id="sum"></div>
+<p role="status" aria-atomic="true" id="status"></p>
+</div>
+</div>
+</section>
+<details><summary>두 판의 풀이와 모든 배치의 수</summary>
+<p>사람 1의 A와 B를 맞바꾸면 A를 틀린 수가 3명과 3명에서 2명과 4명으로 갈립니다. 연속 과반은 깨지지만 2회에 A를 틀린 사람과 AI는 하나 더 늘어납니다.</p><p>첫 판에서 A는 두 회 합쳐 6표입니다. 두 번 다 과반을 피하려면 회마다 최대 2표, 합쳐서 4표까지만 가능합니다. 어떻게 바꿔도 적어도 한 번은 A에서 다수가 틀립니다.</p><p>둘째 판에서는 사람 1의 A와 B를 바꿔 보세요. A와 B는 각각 2표씩, C는 1표씩이 됩니다. 첫 판에서는 불가능했던 일이 여기서는 됩니다.</p><p>첫 판은 네 줄을 바꿀 수 있어 16가지 중 6가지에서 같은 오답이 두 번 이깁니다. 둘째 판은 다섯 줄을 바꿀 수 있어 32가지 중 6가지에서 두 회 모두 과반 오답이 없습니다. 배치 수를 센 것이며 실제 발생 확률은 모릅니다.</p>
+</details>
+<footer>
+<p>출발점은 본지 첫 꼭지의 질문입니다. 이 예제에서는 각자 틀린 순서만 바꿉니다. 논문의 다섯 주제 모형이나 그 위험 수치를 재현하지 않습니다.</p>
+<p>[확인][열람가능] 연구 초록 · <a href="https://arxiv.org/abs/2612.51111">Hung-Nghiep Tran, arXiv 2612.51111</a> · 2026-12-31</p>
+<a href="daily.html">← Ludex Daily</a> <span>Folio</span>
+</footer>
+</main>
+<script>
+const words = {"names": ["사람 1", "사람 2", "AI 1", "AI 2", "AI 3"], "rounds": ["1회", "2회"], "swap": "두 회의 오답 순서 바꾸기", "same": "두 회가 같아 고정", "none": "없음", "tasks": ["같은 오답이 두 번 연속 과반을 얻지 않게 해 보세요.", "이번에는 두 회 모두 오답이 과반을 얻지 않게 해 보세요."], "answers": [["아직 같은 오답에 표가 몰립니다.", "연속 과반이 끊겼습니다. 모두의 점수와 문제별 오답 총수는 그대로입니다."], ["아직 한 회 이상에서 오답이 과반입니다.", "두 회 모두 과반 오답이 없습니다. 각 회의 오답은 2표, 2표, 1표로 갈립니다."]], "sum": "두 회 오답 합계", "maj": "오답 과반", "changes": "바꾼 줄 수", "change": "바꾸기", "fixed": "고정"};
+const byId = id => document.getElementById(id);
+const cases = [['AAABC','BCAAA'],['AAABC','BBBCA']];
+let current, pairs;
+function cell(row, value, heading=false) {
+  const e = document.createElement(heading?'th':'td');
+  if (heading) e.scope='row';
+  e.textContent=value;
+  row.append(e);
+  return e;
+}
+function refresh() {
+  const counts = [[0,0,0],[0,0,0]];
+  let changed = 0;
+  pairs.forEach((pair,i)=>{
+    const row=byId('people').rows[i];
+    const swapped=pair[0]!==cases[current][0][i];
+    changed+=Number(swapped);
+    row.classList.toggle('on',swapped);
+    pair.forEach((v,j)=>{
+      row.cells[1+j].textContent=v;
+      counts[j]['ABC'.indexOf(v)]++;
+    });
+    const button=row.querySelector('button');
+    button.setAttribute('aria-pressed',String(swapped));
+    button.setAttribute('aria-label',[words.names[i],button.disabled?words.fixed:words.change,
+      words.rounds[0]+' '+pair[0], words.rounds[1]+' '+pair[1],
+      button.disabled?words.same:words.swap].join(', '));
+  });
+  const body = byId('totals');
+  body.textContent='';
+  const winners=counts.map((vals,j)=>{
+    const row=body.insertRow();
+    cell(row,words.rounds[j],true);
+    vals.forEach(n=>cell(row,n).classList.toggle('hit',n>=3));
+    const winner='ABC'[vals.findIndex(n=>n>=3)];
+    cell(row,winner||words.none);
+    return winner;
+  });
+  byId('sum').textContent = words.sum+' · '+Array.from('ABC',(q,i)=>q+' '+(counts[0][i]+counts[1][i])).join(' / ');
+  const success = current===0 ? !(winners[0] && winners[0]===winners[1]) : winners.every(w=>!w);
+  const status = byId('status');
+  status.classList.toggle('ok',success);
+  status.textContent = words.maj+' · '+winners.map((w,j)=>words.rounds[j]+' '+(w||words.none)).join(' / ')+
+    ' · '+words.changes+' '+changed+'. '+words.answers[current][Number(success)];
+}
+function start(index) {
+  current=index;
+  byId('one').setAttribute('aria-pressed',String(index===0));
+  byId('two').setAttribute('aria-pressed',String(index===1));
+  byId('task').textContent=words.tasks[index];
+  document.querySelector('details').open=false;
+  const [a,b]=cases[index];
+  pairs=Array.from(a,(x,i)=>[x,b[i]]);
+  byId('people').textContent='';
+  pairs.forEach((pair,i)=>{
+    const row=byId('people').insertRow();
+    cell(row,words.names[i],true);
+    cell(row,''); cell(row,'');
+    const button=document.createElement('button');
+    button.disabled=pair[0]===pair[1];
+    button.textContent=button.disabled?words.fixed:words.change;
+    button.onclick=()=>{pair.reverse(); refresh()};
+    cell(row,'').append(button);
+  });
+  refresh();
+}
+byId('one').onclick=()=>start(0);
+byId('two').onclick=()=>start(1);
+byId('reset').onclick=()=>start(current);
+start(0);
+byId('exercise').hidden=false;
+</script>
+</body>
+</html>
